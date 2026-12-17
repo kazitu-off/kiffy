@@ -12,8 +12,8 @@
 // Tests:   cargo test
 
 use std::collections::{HashMap, HashSet, VecDeque};
-use std::io::{BufReader, Read, Shutdown, Write};
-use std::net::{TcpListener, TcpStream};
+use std::io::{BufReader, Read, Write};
+use std::net::{Shutdown, TcpListener, TcpStream};
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::mpsc::{channel, Receiver, Sender};
@@ -1520,7 +1520,7 @@ fn handle_message(hub: &Arc<Mutex<Hub>>, ctx: &mut Ctx, msg: &J) -> bool {
             if text.starts_with('/') {
                 return handle_command(hub, ctx, &text);
             }
-            public_message(hub, ctx, &name, &text);
+            public_message(hub, &name, &text);
         }
         "pm" => {
             let name = match &ctx.name {
@@ -1540,7 +1540,7 @@ fn handle_message(hub: &Arc<Mutex<Hub>>, ctx: &mut Ctx, msg: &J) -> bool {
     true
 }
 
-fn public_message(hub: &Arc<Mutex<Hub>>, ctx: &mut Ctx, name: &str, raw: &str) {
+fn public_message(hub: &Arc<Mutex<Hub>>, name: &str, raw: &str) {
     let text: String = raw.trim().chars().take(MAX_TEXT).collect();
     if text.is_empty() {
         return;
@@ -1851,11 +1851,9 @@ fn handle_conn(stream: TcpStream, hub: Arc<Mutex<Hub>>) {
 }
 
 fn writer_loop(mut stream: TcpStream, rx: Receiver<OutMsg>) {
-    for msg in rx {
-        if let OutMsg::Frame(bytes) = msg {
-            if stream.write_all(&bytes).is_err() {
-                break;
-            }
+    for OutMsg::Frame(bytes) in rx {
+        if stream.write_all(&bytes).is_err() {
+            break;
         }
     }
     let _ = stream.shutdown(Shutdown::Both);
@@ -1958,6 +1956,14 @@ fn http_loop(
             "/kiffy_server.py" => ("kiffy_server.py", "text/plain; charset=utf-8"),
             "/kiffy_client.py" => ("kiffy_client.py", "text/plain; charset=utf-8"),
             "/LICENSE" => ("LICENSE", "text/plain; charset=utf-8"),
+            "/icon.png" => ("icon.png", "image/png"),
+            "/icon-192.png" => ("icon-192.png", "image/png"),
+            "/icon-512.png" => ("icon-512.png", "image/png"),
+            "/manifest.json" => ("manifest.json", "application/manifest+json"),
+            "/version.json" => ("version.json", "application/json"),
+            "/sw.js" => ("sw.js", "text/javascript"),
+            "/kiffy.apk" => ("kiffy.apk", "application/vnd.android.package-archive"),
+            "/kiffy-mobile.zip" => ("kiffy-mobile.zip", "application/zip"),
             "/windows.zip" => ("windows.zip", "application/zip"),
             _ => {
                 let body = "404 - not found. Try / (landing) or /app.html (web app).";
@@ -2255,8 +2261,8 @@ mod tests {
 
     #[test]
     fn json_roundtrip() {
-        let src = br#"{"t":"msg","from":"кирилл","text":"привет 😀","ts":123,"arr":[1,2.5,null,true]}"#;
-        let v = j_parse(src).expect("parse");
+        let src = r#"{"t":"msg","from":"кирилл","text":"привет 😀","ts":123,"arr":[1,2.5,null,true]}"#;
+        let v = j_parse(src.as_bytes()).expect("parse");
         let back = j_to_string(&v);
         let v2 = j_parse(back.as_bytes()).expect("reparse");
         assert_eq!(v, v2);

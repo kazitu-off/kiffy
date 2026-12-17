@@ -1,7 +1,7 @@
 <resources>
     <style name="Theme.Kiffy" parent="android:Theme.Material.NoActionBar">
-        <item name="android:statusBarColor">#10140F</item>
-        <item name="android:navigationBarColor">#1D211C</item>
-        <item name="android:windowBackground">#10140F</item>
+        <item name="android:statusBarColor">#101116</item>
+        <item name="android:navigationBarColor">#101116</item>
+        <item name="android:windowBackground">#101116</item>
     </style>
 </resources>

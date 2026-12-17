@@ -5,7 +5,7 @@ Standard library only, 0 dependencies. Optimized for Android (Termux / Pydroid 3
 
 Listens on 0.0.0.0:8888 and serves:
   - WebSocket (ws://<ip>:8888/ws) for mobile & web apps
-  - HTTP web chat (http://<ip>:8888/app.html) with Material You MD3
+  - HTTP web chat (http://<ip>:8888/app.html)
   - Framed TCP for terminal clients
 """
 

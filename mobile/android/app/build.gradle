@@ -10,29 +10,24 @@ android {
         applicationId "org.kiffy.messenger"
         minSdk 24
         targetSdk 34
-        versionCode 220
-        versionName "2.2.0"
+        versionCode 300
+        versionName "3.0.0"
     }
 
     signingConfigs {
         release {
-            storeFile file('../../kiffy-release.jks')
-            storePassword 'kiffypass123'
-            keyAlias 'kiffy'
-            keyPassword 'kiffypass123'
-            v1SigningEnabled true
-            v2SigningEnabled true
+            if (System.getenv('KIFFY_SIGNING_STORE')) {
+                storeFile file(System.getenv('KIFFY_SIGNING_STORE'))
+                storePassword System.getenv('KIFFY_SIGNING_PASSWORD')
+                keyAlias 'kiffy'
+                keyPassword System.getenv('KIFFY_SIGNING_PASSWORD')
+            }
         }
     }
 
     buildTypes {
         release {
-            minifyEnabled false
-            signingConfig signingConfigs.release
-            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
-        }
-        debug {
-            signingConfig signingConfigs.release
+            if (System.getenv('KIFFY_SIGNING_STORE')) signingConfig signingConfigs.release
         }
     }
 
@@ -47,7 +42,12 @@ android {
     }
 }
 
-dependencies {
-    implementation 'androidx.appcompat:appcompat:1.7.0'
-    implementation 'com.google.android.material:material:1.12.0'
+// Package the canonical client with the Android-only assets.
+def webAssets = tasks.register('copyKiffyClient', Copy) {
+    from(rootProject.file('../..')) {
+        include 'app.html', 'icon*.png', 'manifest.json', 'version.json'
+    }
+    into(layout.buildDirectory.dir('generated/kiffyAssets'))
 }
+android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/kiffyAssets'))
+tasks.named('preBuild').configure { dependsOn(webAssets) }

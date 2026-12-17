@@ -93,6 +93,9 @@ STATIC_FILES = {
     "/kiffy_server.py": ("kiffy_server.py", "text/plain; charset=utf-8"),
     "/kiffy_client.py": ("kiffy_client.py", "text/plain; charset=utf-8"),
     "/mobile_host.py": ("mobile_host.py", "text/plain; charset=utf-8"),
+    "/icon.png": ("icon.png", "image/png"),
+    "/icon-192.png": ("icon-192.png", "image/png"),
+    "/icon-512.png": ("icon-512.png", "image/png"),
     "/manifest.json": ("manifest.json", "application/manifest+json; charset=utf-8"),
     "/sw.js": ("sw.js", "application/javascript; charset=utf-8"),
     "/version": ("version.json", "application/json; charset=utf-8"),
@@ -102,6 +105,13 @@ STATIC_FILES = {
     "/kiffy-mobile.zip": ("kiffy-mobile.zip", "application/zip"),
     "/kiffy.apk": ("kiffy.apk", "application/vnd.android.package-archive"),
 }
+
+
+if getattr(sys, "frozen", False):
+    # The standalone build contains the chat, not a distribution mirror.
+    STATIC_FILES["/"] = STATIC_FILES["/index.html"] = STATIC_FILES["/app.html"]
+elif os.path.isfile(os.path.join(BASE_DIR, "dist", "Kiffy-Windows.zip")):
+    STATIC_FILES["/windows.zip"] = ("dist/Kiffy-Windows.zip", "application/zip")
 
 
 def now():
@@ -178,6 +188,18 @@ class Peer:
             payload = self.server.cipher.encrypt(payload)
         self._write(self.frame(payload))
 
+    def _decode(self, payload):
+        if self.enc and self.server.cipher:
+            try:
+                payload = self.server.cipher.decrypt(payload)
+            except Exception:
+                return None
+        try:
+            obj = json.loads(payload.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError):
+            return None
+        return obj if isinstance(obj, dict) else None
+
     def safe_error(self, msg):
         try:
             self.send({"t": "error", "msg": msg})
@@ -219,16 +241,7 @@ class TCPPeer(Peer):
             payload = await self.reader.readexactly(size)
         except (asyncio.IncompleteReadError, ConnectionError, OSError):
             return None
-        if self.enc and self.server.cipher:
-            try:
-                payload = self.server.cipher.decrypt(payload)
-            except Exception:
-                return None
-        try:
-            obj = json.loads(payload.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError):
-            return None
-        return obj if isinstance(obj, dict) else None
+        return self._decode(payload)
 
 
 class WSPeer(Peer):
@@ -298,13 +311,7 @@ class WSPeer(Peer):
             else:
                 return None
 
-    @staticmethod
-    def _decode(buf):
-        try:
-            obj = json.loads(buf.decode("utf-8"))
-        except (UnicodeDecodeError, json.JSONDecodeError):
-            return None
-        return obj if isinstance(obj, dict) else None
+
 
 
 # --------------------------------------------------------------------------

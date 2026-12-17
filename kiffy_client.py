@@ -14,14 +14,23 @@ import getpass
 import hashlib
 import hmac
 import json
+import os
 import sys
+import threading
 import time
 
 MAX_FRAME = 64 * 1024
 
+if __name__ == "__main__":
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    if os.name == "nt" and sys.stdout.isatty():
+        os.system("")  # Enable virtual terminal processing on Windows consoles.
+
 
 def c(code):
-    return code if sys.stdout.isatty() else ""
+    return code if sys.stdout.isatty() and "NO_COLOR" not in os.environ else ""
 
 
 DIM, RESET, BOLD = c("\x1b[2m"), c("\x1b[0m"), c("\x1b[1m")
@@ -43,11 +52,12 @@ class KiffyClient:
 
     # -- wire -------------------------------------------------------------------
 
-    async def send(self, obj):
+    async def send(self, obj, *, prefix_sent=False):
         payload = json.dumps(obj, ensure_ascii=False, separators=(",", ":")).encode()
         if self.enc and self.cipher:
             payload = self.cipher.encrypt(payload)
-        self.writer.write(len(payload).to_bytes(4, "big") + payload)
+        header = len(payload).to_bytes(4, "big")
+        self.writer.write(header[1 if prefix_sent else 0:] + payload)
         await self.writer.drain()
 
     async def recv(self):
@@ -74,49 +84,56 @@ class KiffyClient:
 
     async def connect(self):
         try:
-            self.reader, self.writer = await asyncio.open_connection(self.host, self.port)
+            self.reader, self.writer = await asyncio.wait_for(asyncio.open_connection(self.host, self.port), 10)
         except OSError as e:
-            print(f"{RED}✗ Cannot reach {self.host}:{self.port} — {e}{RESET}")
+            print(f"{RED}✗ Нет связи с {self.host}:{self.port} — {e}{RESET}")
             return False
 
-        first = await self.recv()
+        # Both Kiffy servers identify TCP by the first byte of hello's length.
+        self.writer.write(b"\x00")
+        await self.writer.drain()
+        first = await asyncio.wait_for(self.recv(), 10)
         proof = None
         if not first:
-            print(f"{RED}✗ Server closed the connection.{RESET}")
+            print(f"{RED}✗ Сервер закрыл соединение.{RESET}")
             return False
         if first.get("t") == "nonce":
+            if not self.psk and sys.stdin.isatty():
+                self.psk = getpass.getpass("Пароль сервера (PSK): ")
             if not self.psk:
-                print(f"{RED}✗ This server requires a passphrase (it runs with --psk).{RESET}")
+                print("Укажите пароль сервера через --psk или KIFFY_PSK.")
                 return False
             self._derive_cipher(first["nonce"])
             proof = hmac.new(self.psk.encode(), first["nonce"].encode(), hashlib.sha256).hexdigest()
-        elif first.get("t") == "hi":
-            if self.psk:
-                print(f"{DIM}Server runs unencrypted — passphrase ignored.{RESET}")
-                self.cipher = None
+        elif first.get("t") != "hi":
+            print(first.get("msg", "Неизвестный ответ сервера"))
+            return False
+        elif self.psk:
+            print("Сервер без PSK. Для входа уберите пароль.")
+            return False
 
-        await self.send({"t": "hello", "v": 2, "user": self.name, "proof": proof})
+        await self.send({"t": "hello", "v": 2, "user": self.name, "proof": proof}, prefix_sent=True)
         self.enc = self.cipher is not None
 
-        resp = await self.recv()
+        resp = await asyncio.wait_for(self.recv(), 10)
         if resp and resp.get("t") == "pw":
-            pw = getpass.getpass("Admin password: ")
+            pw = getpass.getpass("Пароль администратора: ")
             await self.send({"t": "auth", "pw": pw})
-            resp = await self.recv()
+            resp = await asyncio.wait_for(self.recv(), 10)
         if not resp:
-            print(f"{RED}✗ Connection lost.{RESET}")
+            print(f"{RED}✗ Нет ответа. Проверьте подключение и пароль.{RESET}")
             return False
         if resp.get("t") == "error":
             print(f"{RED}✗ {resp.get('msg')}{RESET}")
             return False
         if resp.get("t") != "welcome":
-            print(f"{RED}✗ Unexpected server response.{RESET}")
+            print(f"{RED}✗ Неизвестный ответ сервера.{RESET}")
             return False
 
         self.admin = bool(resp.get("admin"))
         users = ", ".join(u["n"] for u in resp.get("users", []))
-        print(f"{GREEN}✓ Connected as {BOLD}{self.name}{RESET}{GREEN}"
-              f"{'  🌟 admin' if self.admin else ''} | online: {users}{RESET}")
+        print(f"{GREEN}✓ Вход выполнен · {BOLD}{self.name}{RESET}{GREEN}"
+              f"{'  🌟 admin' if self.admin else ''} | в сети: {users}{RESET}")
         for m in resp.get("history", []):
             self.render(m, replay=True)
         return True
@@ -135,11 +152,13 @@ class KiffyClient:
             star = "⭐" if m.get("star") else ""
             print(f"\r{tag}{star}{BOLD}{m['from']}{RESET}: {m['text']}")
         elif t == "pm":
-            print(f"\r{tag}{YELLOW}🔒 [private] {BOLD}{m['from']}{RESET}{YELLOW}: {m['text']}{RESET}")
+            print(f"\r{tag}{YELLOW}🔒 [личное] {BOLD}{m['from']}{RESET}{YELLOW}: {m['text']}{RESET}")
         elif t == "pm_sent":
-            print(f"\r{DIM}→ to {m['to']}{RESET}")
+            print(f"\r{DIM}→ {m['to']}{RESET}")
         elif t == "global":
             print(f"\r{tag}{YELLOW}📢 [GLOBAL] {m['from']}: {m['text']}{RESET}")
+        elif t == "pong":
+            print(f"Задержка: {round((time.monotonic() - m['ts']) * 1000)} мс")
         elif t == "sys":
             print(f"\r{tag}{DIM}{m['text']}{RESET}")
         elif t == "error":
@@ -149,59 +168,95 @@ class KiffyClient:
         while True:
             m = await self.recv()
             if m is None:
-                print(f"\r{DIM}— disconnected —{RESET}")
+                print(f"\r{DIM}— соединение закрыто —{RESET}")
                 return
             self.render(m)
 
     async def input_loop(self):
+        # A blocking console read must not hold asyncio.run open after disconnect.
         loop = asyncio.get_running_loop()
+        lines = asyncio.Queue()
+
+        def read_console():
+            for line in sys.stdin:
+                if loop.is_closed():
+                    return
+                loop.call_soon_threadsafe(lines.put_nowait, line.strip())
+            if not loop.is_closed():
+                loop.call_soon_threadsafe(lines.put_nowait, "/exit")
+
+        threading.Thread(target=read_console, daemon=True).start()
         while True:
-            line = await loop.run_in_executor(None, input, f"{BOLD}{self.name}>{RESET} ")
-            line = line.strip()
+            if sys.stdin.isatty():
+                print(f"{BOLD}{self.name} ›{RESET} ", end="", flush=True)
+            line = await lines.get()
             if not line:
                 continue
             if line.lower() == "/exit":
                 await self.send({"t": "exit"})
                 return
-            await self.send({"t": "msg", "text": line[:16384]})
-
-    # -- main loop -------------------------------------------------------------------------
+            if line == "/clear":
+                print(c("\033[2J\033[H"), end="")
+                continue
+            if line == "/ping":
+                await self.send({"t": "ping", "ts": time.monotonic()})
+                continue
+            if len(line.encode()) > 16384:
+                print("Слишком длинное сообщение (максимум 16 КБ)")
+                continue
+            await self.send({"t": "msg", "text": line})
 
     async def run(self):
-        if not await self.connect():
-            return
-        print(f"{DIM}Commands: /users /s [user] [msg] /anchor [user] /unanchor /help /exit{RESET}")
-        receiver = asyncio.create_task(self.receiver())
-        typer = asyncio.create_task(self.input_loop())
-        done, pending = await asyncio.wait({receiver, typer}, return_when=asyncio.FIRST_COMPLETED)
-        for task in pending:
-            task.cancel()
         try:
-            self.writer.close()
-        except Exception:
-            pass
+            if not await self.connect():
+                return 1
+            print(f"{DIM}/users   /s имя текст   /ping   /clear   /help   /exit{RESET}")
+            tasks = [asyncio.create_task(fn()) for fn in (self.receiver, self.input_loop)]
+            done, pending = await asyncio.wait(tasks, return_when=asyncio.FIRST_COMPLETED)
+            for task in pending:
+                task.cancel()
+            for task in done:
+                task.result()
+            return 0
+        except asyncio.TimeoutError:
+            print("Сервер не ответил за 10 секунд.")
+        except (ConnectionError, OSError, EOFError) as exc:
+            print(f"Соединение прервано: {exc}")
+        except ImportError:
+            print("Для PSK установите cryptography: python -m pip install cryptography")
+        finally:
+            if self.writer:
+                self.writer.close()
+        return 1
 
 
 async def amain():
-    ap = argparse.ArgumentParser(description="Kiffy v2 terminal client")
-    ap.add_argument("host", nargs="?", help="server IP/hostname")
+    ap = argparse.ArgumentParser(description="Терминальный клиент Kiffy")
+    ap.add_argument("host", nargs="?", help="адрес сервера, можно с портом")
     ap.add_argument("-p", "--port", type=int, default=8888)
-    ap.add_argument("-u", "--user", help="username")
-    ap.add_argument("--psk", help="server passphrase (enables encryption)")
+    ap.add_argument("-u", "--user", help="имя пользователя")
+    ap.add_argument("--psk", help="пароль сервера (также KIFFY_PSK)")
     args = ap.parse_args()
 
-    print(f"{GREEN}⚡ KIFFY{RESET} — freedom to communicate")
-    host = args.host or input("📍 Server address: ").strip()
-    name = args.user or input("👤 Username: ").strip()
-    psk = args.psk or getpass.getpass("🔑 Passphrase (empty if server has none): ").strip() or None
+    print(f"{GREEN}{BOLD}Kiffy{RESET}  /  Терминал")
+    host = args.host or input("Сервер [127.0.0.1]: ").strip() or "127.0.0.1"
+    name = args.user or input("Имя: ").strip()
+    psk = args.psk or os.getenv("KIFFY_PSK")
+    if host.count(":") == 1:
+        host, port = host.split(":")
+        if not port.isdecimal():
+            ap.error("Некорректный порт")
+        args.port = int(port)
+    if not 1 <= args.port <= 65535:
+        ap.error("Порт должен быть от 1 до 65535")
 
     client = KiffyClient(host, args.port, psk)
     client.name = name
-    await client.run()
+    return await client.run()
 
 
 if __name__ == "__main__":
     try:
-        asyncio.run(amain())
-    except KeyboardInterrupt:
+        sys.exit(asyncio.run(amain()))
+    except (KeyboardInterrupt, EOFError):
         print()

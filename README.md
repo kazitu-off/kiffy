@@ -1,43 +1,26 @@
+<p align="center"><img src="icon-192.png" width="90" alt="Kiffy"></p>
 
-<p align="center">
-  <h1 align="center">
-    <code>⚡ KIFFY v2</code>
-  </h1>
-</p>
+# Kiffy 3
 
-<p align="center">
-  <code>Kiffy: Freedom to Communicate</code>
-</p>
+Мессенджер для своего сервера. Общий чат, личные диалоги, поиск по сообщениям и черновики.
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Version-2.0.0-00ff88?style=for-the-badge&logo=github"/>
-  <img src="https://img.shields.io/badge/Python-3.8+-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Rust-std--only-DEA584?style=for-the-badge&logo=rust"/>
-  <img src="https://img.shields.io/badge/PHP-hosting-777BB4?style=for-the-badge&logo=php&logoColor=white"/>
-  <img src="https://img.shields.io/badge/Tests-33%2F33-brightgreen?style=for-the-badge"/>
-</p>
+[Скачать для Windows](https://github.com/kazitu-off/kiffy/raw/refs/heads/main/windows.zip) · [Скачать APK для Android](https://github.com/kazitu-off/kiffy/raw/refs/heads/main/kiffy.apk)
 
-> **Минималистичный мессенджер без рекламы и слежки. Ваш сервер — ваши правила.**
+## Windows и терминал
 
-## Что нового в v2
+Распакуйте `windows.zip` в отдельную папку. Для запуска EXE Python не нужен.
 
-Версия 1 не могла работать в принципе: сервер шифровал сообщения ключом,
-который никогда не покидал сервер, а клиент читал шифрованные байты как текст.
-v2 — это переписанный с нуля проект:
+- **Kiffy.exe** открывает графический клиент для Windows x64. Требуется Microsoft Edge WebView2 Runtime. Введите адрес сервера и имя из 3–20 латинских букв, цифр или знаков подчёркивания. PSK находится в разделе «Параметры подключения».
+- **KiffyCLI.exe** запускает терминальный клиент. Пример команды для PowerShell — `.\KiffyCLI.exe 127.0.0.1:8888 -u alex`. Пароль PSK можно ввести по запросу или передать через переменную окружения `KIFFY_PSK`.
+- **KiffyServer.exe** запускает самостоятельный сервер. Используйте `.\KiffyServer.exe --help` для просмотра параметров.
 
-- **Один порт — три транспорта**: TCP-чат (терминал), HTTP (лендинг, загрузки)
-  и WebSocket (веб-приложение) на порту 8888 одновременно.
-- **asyncio вместо потока на клиента** — тысячи соединений на одном потоке.
-- **Framing-протокол** (4-байтовая длина + JSON): v1 читал сырой `recv()` и мог
-  склеивать/рвать сообщения — классическая ошибка TCP.
-- **Материальное веб-приложение** (`app.html`): Material You (MD3) — тон-палитры,
-  navigation rail на десктопе, bottom bar на телефоне, **панель виджетов**
-  (онлайн-чипы, адрес/шифрование/живая задержка, быстрые действия, тема), RU/EN.
-- **Работает и на обычном PHP-хостинге** — приложение само переключается на
-  long-polling, если WebSocket недоступен (`php-server/`).
-- **Rust-версия сервера** без единого crate (`rust/`).
-- Опциональное **PSK-шифрование** (`--psk`): пароль не передаётся по сети
-  (HMAC challenge-response), ключ сессии выводится из пароля и nonce.
+Чтобы создать чат в доверенной локальной сети, откройте «Запустить свой сервер», задайте пароль администратора и нажмите «Запустить сервер». Войдите через «Войти как Хост» и передайте друзьям веб-ссылку из раздела «Хост». Встроенный сервер работает без PSK и останавливается при закрытии Kiffy. Для PSK запустите отдельный сервер. Шифрование транспорта не скрывает содержимое переписки от сервера.
+
+В окне чата **Ctrl+F** ищет по отображаемым сообщениям текущего диалога (до 400). **Enter** отправляет сообщение, **Shift+Enter** переносит строку. Черновики хранятся в памяти отдельно для каждого диалога. В терминале доступны `/ping`, `/clear`, `/users`, `/s имя текст`, `/help` и `/exit`.
+
+### Сборка для Windows
+
+В PowerShell из корня проекта с установленным Python 3.12 x64 выполните `.\build-windows.ps1`. Скрипт создаёт окружение `.venv`, устанавливает зависимости и собирает три EXE и архив в `dist`. Сервер из исходников Python отдаёт новую сборку по адресу `/windows.zip`, если архив уже создан.
 
 ## Быстрый старт
 
@@ -62,8 +45,7 @@ cd rust && ./build.sh                  # собирает ./kiffy_server чис�
 
 Скопируйте `api.php`, `index.html`, `app.html`, `android.html`, `data/` в
 `public_html` — детали в [`php-server/README.md`](php-server/README.md).
-`app.html` при недоступности WebSocket сам переключится на long-polling
-(бейдж `POLL` в виджете «Сервер»).
+`app.html` при недоступности WebSocket сам переключится на long-polling.
 
 ### Шифрование (опционально)
 
@@ -77,7 +59,8 @@ python3 kiffy_client.py 127.0.0.1 --psk "наш-общий-секрет"
 
 ## Производительность
 
-`python3 benchmark.py` (один CPU, один asyncio-поток):
+`python3 test_clients.py   # CLI, PSK и параметры встроенного сервера
+python3 benchmark.py` (один CPU, один asyncio-поток):
 
 ```
 ping-pong latency   : p50 0.11 ms   p95 0.23 ms   max 0.35 ms   (200 probes)
@@ -128,7 +111,8 @@ concurrent sessions : 500 live connections in 4.39s
 ## Тесты
 
 ```bash
-python3 test_kiffy.py     # 33 проверки: TCP, WS, HTTP, админ, баны, interop
+python3 test_kiffy.py     # 35 проверок: TCP, WS, HTTP, админ, баны, interop
+python3 test_clients.py   # CLI, PSK и параметры встроенного сервера
 python3 benchmark.py      # latency / fan-out / throughput / concurrency
 ```
 CI (`.github/workflows/ci.yml`) гоняет тесты Python, `cargo test` +
@@ -140,7 +124,7 @@ CI (`.github/workflows/ci.yml`) гоняет тесты Python, `cargo test` +
 Один порт 8888
  ├── первый байт 0x00 → TCP-чат:  [4B длина][JSON]
  ├── "GET ..."      → HTTP:       /, /app.html, /android.html, загрузки
- └── "GET /ws"      → WebSocket:  веб-приложение (Material You)
+ └── "GET /ws"      → WebSocket:  веб-приложение
 
 Протокол (поле "t"): hello/welcome/msg/pm/pm_sent/global/sys/users/
 typing/ping/pong/error/exit  — полная спецификация в docstring
@@ -150,19 +134,18 @@ kiffy_server.py и в MOBILE_APP_PROMPT.md
 - **`kiffy_server.py`** — эталонный сервер (asyncio, ~700 строк, stdlib)
 - **`kiffy_client.py`** — терминальный клиент (asyncio)
 - **`rust/src/main.rs`** — сервер на чистом Rust (потоки + mpsc, crypto с нуля)
-- **`app.html`** — веб-приложение Material You (один файл, без фреймворков)
+- **`app.html`** — веб-приложение (один файл, без фреймворков)
 - **`php-server/`** — бэкенд для shared-хостинга
 - **`render-server.py`** — headless-точка входа для Render.com/PaaS
 - **`MOBILE_APP_PROMPT.md`** — готовый промпт для ИИ: нативное Android-приложение
 
-## Android
+## На телефоне
 
-Готового APK нет — но есть два пути:
+На Android установите `kiffy.apk` и укажите адрес компьютера с сервером, например `192.168.1.10:8888`. Версия 3 подписана новым ключом. Android не установит её поверх версии с другой подписью. Перед удалением старой версии сохраните нужные данные и настройки.
 
-1. **Сейчас**: откройте `app.html` в мобильном браузере — интерфейс уже
-   мобильный (bottom navigation, FAB, адаптивные виджеты).
-2. **Нативное приложение**: отдайте [`MOBILE_APP_PROMPT.md`](MOBILE_APP_PROMPT.md)
-   любой ИИ — она соберёт Kotlin/Compose Material 3 клиент по спецификации.
+На iPhone откройте веб-чат своего сервера в Safari, нажмите «Поделиться» и выберите «На экран Домой». Для работы сервис-воркера используйте HTTPS. Это веб-версия, отдельного IPA нет.
+
+В Windows для сборки Android запустите `.\build-android.ps1` из корня проекта с JDK 17, Android SDK 34 и Gradle 8.14. Ключ подписи и защищённый через DPAPI пароль остаются в `%LOCALAPPDATA%\Kiffy\Signing`. Сохраните резервную копию ключа и пароля для последующих обновлений. Не публикуйте их. Файл пароля DPAPI привязан к профилю Windows. При сборке Android Gradle берёт веб-клиент и иконки из корня проекта.
 
 ## License
 

@@ -14,7 +14,7 @@ import android.webkit.WebChromeClient;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
-import android.widget.Toast;
+import android.webkit.WebResourceRequest;
 
 import org.json.JSONObject;
 
@@ -77,7 +77,12 @@ public class MainActivity extends Activity {
         }
 
         webView.setWebChromeClient(new WebChromeClient());
-        webView.setWebViewClient(new WebViewClient());
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                return !request.getUrl().toString().equals("file:///android_asset/app.html");
+            }
+        });
 
         // Native JavaScript bridge for mobile host, haptics & zero-CORS networking
         webView.addJavascriptInterface(new KiffyBridge(), "AndroidHost");
@@ -88,16 +93,16 @@ public class MainActivity extends Activity {
 
     @Override
     public void onBackPressed() {
-        if (webView != null && webView.canGoBack()) {
-            webView.goBack();
-        } else {
-            super.onBackPressed();
-        }
+        webView.evaluateJavascript("window.kiffyBack ? window.kiffyBack() : false", result -> {
+            if (!"true".equals(result)) moveTaskToBack(true);
+        });
     }
 
     @Override
     protected void onDestroy() {
-        httpExecutor.shutdown();
+        httpExecutor.shutdownNow();
+        webView.removeJavascriptInterface("AndroidHost");
+        webView.destroy();
         super.onDestroy();
     }
 
@@ -112,16 +117,6 @@ public class MainActivity extends Activity {
                     vibrator.vibrate(durationMs);
                 }
             }
-        }
-
-        @JavascriptInterface
-        public void startHostService(int port, String adminPw, String psk) {
-            runOnUiThread(() -> Toast.makeText(MainActivity.this, "Kiffy Host: порт " + port, Toast.LENGTH_SHORT).show());
-        }
-
-        @JavascriptInterface
-        public void stopHostService() {
-            runOnUiThread(() -> Toast.makeText(MainActivity.this, "Kiffy Host остановлен", Toast.LENGTH_SHORT).show());
         }
 
         /**
@@ -299,8 +294,8 @@ public class MainActivity extends Activity {
     static class WindowStyler {
         static void apply(Activity activity) {
             activity.getWindow().addFlags(android.view.WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS);
-            activity.getWindow().setStatusBarColor(Color.parseColor("#121714"));
-            activity.getWindow().setNavigationBarColor(Color.parseColor("#121714"));
+            activity.getWindow().setStatusBarColor(Color.parseColor("#101116"));
+            activity.getWindow().setNavigationBarColor(Color.parseColor("#101116"));
         }
     }
 }

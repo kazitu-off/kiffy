@@ -1,108 +1,58 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#F7FBF2">
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#10140F">
-<title>Kiffy — Freedom to Communicate</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23006D3B' d='M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<title>Kiffy — Мессенджер</title>
 <style>
-:root, :root[data-theme="light"] {
-  --primary:#006D3B; --on-primary:#fff; --primary-container:#97F7B3; --on-primary-container:#00210C;
-  --secondary:#4E6355; --secondary-container:#D1E8D6; --on-secondary-container:#0C1F14;
-  --surface:#F7FBF2; --on-surface:#191D18; --on-surface-variant:#414941;
-  --surface-c-low:#F1F5EC; --surface-c:#EBF0E7; --surface-c-high:#E5EAE1;
-  --outline-v:#C1C9BF; --shadow:rgba(0,0,0,.26);
-}
-:root[data-theme="dark"] {
-  --primary:#7ADB96; --on-primary:#003916; --primary-container:#005325; --on-primary-container:#97F7B3;
-  --secondary:#B5CCBA; --secondary-container:#384B3D; --on-secondary-container:#D1E8D6;
-  --surface:#10140F; --on-surface:#DFE4DB; --on-surface-variant:#C1C9BF;
-  --surface-c-low:#191D18; --surface-c:#1D211C; --surface-c-high:#272B26;
-  --outline-v:#414941; --shadow:rgba(0,0,0,.6);
-}
-* { margin:0; padding:0; box-sizing:border-box; }
-body {
-  font-family: Roboto, "Segoe UI", system-ui, sans-serif;
-  background: var(--surface); color: var(--on-surface);
-  min-height: 100vh; display: flex; flex-direction: column; align-items: center;
-  padding: clamp(20px, 6vw, 64px);
-}
-.hero { text-align: center; margin: 8vh 0 6vh; max-width: 640px; }
-.hero .logo { color: var(--primary); }
-.hero h1 { font-size: clamp(52px, 12vw, 96px); font-weight: 500; letter-spacing: -0.02em; }
-.hero p { color: var(--on-surface-variant); font-size: clamp(16px, 2.5vw, 20px); margin-top: 10px; }
-.open {
-  margin-top: 34px; display: inline-flex; align-items: center; gap: 10px;
-  background: var(--primary); color: var(--on-primary); text-decoration: none;
-  font-size: 16px; font-weight: 500; padding: 15px 30px; border-radius: 100px;
-  box-shadow: 0 2px 8px var(--shadow); transition: filter .2s, transform .2s;
-}
-.open:hover { filter: brightness(1.08); }
-.open:active { transform: scale(.97); }
-.open svg { width: 20px; height: 20px; fill: currentColor; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px;
-  width: min(920px, 100%); }
-.card {
-  background: var(--surface-c-low); border-radius: 20px; padding: 22px;
-  display: flex; flex-direction: column; gap: 8px; text-decoration: none; color: inherit;
-  transition: background .2s, transform .2s;
-}
-.card:hover { background: var(--surface-c-high); }
-.card:active { transform: scale(.98); }
-.card .ic { width: 26px; height: 26px; fill: var(--primary); }
-.card b { font-size: 16px; font-weight: 500; }
-.card span { font-size: 13px; color: var(--on-surface-variant); }
-footer { margin-top: 8vh; color: var(--on-surface-variant); font-size: 12.5px; text-align: center; }
-footer code { background: var(--surface-c); padding: 2px 8px; border-radius: 6px; }
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7fb;color:#18191e;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",sans-serif;--accent:#0768df;--line:#11142b15;--card:#ffffffdb;--muted:#555965}
+body::before{content:"";position:absolute;inset:0 0 auto;height:640px;z-index:-1;background:radial-gradient(ellipse at 12% 1%,#a9d8ff,transparent 58%),radial-gradient(ellipse at 90% 5%,#d1c7ff,transparent 55%),linear-gradient(white,transparent)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav,main{max-width:980px;margin:auto;padding:0 28px}
+nav{display:flex;align-items:center;gap:26px;height:76px;font-size:15px;font-weight:500}
+nav a:hover{color:var(--accent)}
+nav a:first-child{margin-right:auto;display:flex;align-items:center;gap:9px;font-size:22px;font-weight:700;letter-spacing:-.04em}
+header{text-align:center;padding:clamp(34px,6vh,78px) 0 52px}
+header img{width:108px;filter:drop-shadow(0 13px 20px #2654bf35)}
+h1{font-size:clamp(48px,6vw,76px);letter-spacing:-.04em;line-height:1.04;margin:16px 0}
+p{margin:0 auto 28px;font-size:clamp(18px,2.1vw,23px);text-wrap:balance;color:var(--muted);max-width:640px;letter-spacing:-.015em}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:white;min-height:50px;padding:12px 24px;font-weight:600;border-radius:26px}
+.cta:hover{filter:brightness(.93)}
+.line{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;padding:6px 26px;background:var(--card);border-radius:26px;margin:0 auto 48px;box-shadow:0 12px 38px #1a326409}
+.row{display:flex;gap:15px;align-items:center;padding:20px 2px;border-top:1px solid var(--line);font-size:17px;font-weight:600}
+.row:nth-child(-n+2){border:0}
+.row>.line:first-child{color:var(--accent);width:26px;height:26px}
+.row>.line:last-child{margin-left:auto;color:var(--muted);width:18px}
+small{font-size:14px;display:block;font-weight:400;color:var(--muted);margin-top:3px}
+.row:hover{color:var(--accent)}
+@media(max-width:730px){nav,main{padding:0 17px}nav{gap:16px;height:64px;font-size:14px}header{padding:30px 0 36px}header img{width:84px}section{display:block;padding:4px 18px}.row:nth-child(2){border-top:1px solid var(--line)}.row{padding:16px 0}h1{font-size:44px}}
+@media(prefers-color-scheme:dark){body{background:#101116;color:#fcfcfe;--card:#1c1d24;--line:#ffffff1a;--muted:#babdcb;--accent:#65aeff}body::before{filter:brightness(.24) saturate(1.6)}.cta{background:#0768df}}
 </style>
 </head>
 <body>
-  <div class="hero">
-    <svg class="ic logo" style="width:56px;height:56px" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-    <h1>Kiffy</h1>
-    <p>Freedom to Communicate — без рекламы, без слежки, ваш сервер.</p>
-    <a class="open" href="app.html">
-      <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-      Открыть веб-приложение
-    </a>
-  </div>
-
-  <div class="cards">
-    <a class="card" href="windows.zip" download>
-      <svg class="ic" viewBox="0 0 24 24"><path d="M3 5.5 10.5 4.4v7.1H3zM11.5 4.2 21 3v8.5h-9.5zM3 12.5h7.5v7.1L3 18.5zM11.5 12.5H21V21l-9.5-1.3z"/></svg>
-      <b>Windows</b><span>Готовая сборка клиента</span>
-    </a>
-    <a class="card" href="kiffy_server.py" download>
-      <svg class="ic" viewBox="0 0 24 24"><path d="M20 13H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1v-6c0-.55-.45-1-1-1zM7 19c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zM20 3H4c-.55 0-1 .45-1 1v6c0 .55.45 1 1 1h16c.55 0 1-.45 1-1V4c0-.55-.45-1-1-1zM7 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg>
-      <b>Linux / сервер</b><span>python3 kiffy_server.py — без зависимостей</span>
-    </a>
-    <a class="card" href="kiffy_client.py" download>
-      <svg class="ic" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 9h12v2H6zm8 5H6v-2h8z"/></svg>
-      <b>Терминал</b><span>Тот же протокол, CLL-клиент</span>
-    </a>
-    <a class="card" href="kiffy-mobile.zip" download>
-      <svg class="ic" viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14z"/></svg>
-      <b>Android / Мобильный</b><span>kiffy-mobile.zip (&lt; 1 МБ, MD3 + Хост)</span>
-    </a>
-    <a class="card" href="android.html">
-      <svg class="ic" viewBox="0 0 24 24"><path d="M17.6 9.48c-.3-.3-.8-.3-1.1 0-.3.3-.3.8 0 1.1.3.3.8.3 1.1 0 .3-.3.3-.8 0-1.1zm1.7-2.9c-.3-.3-.8-.3-1.1 0-.3.3-.3.8 0 1.1.3.3.8.3 1.1 0 .3-.3.3-.8 0-1.1zm-10.6 0c-.3-.3-.8-.3-1.1 0-.3.3-.3.8 0 1.1.3.3.8.3 1.1 0 .3-.3.3-.8 0-1.1zm1.7 2.9c-.3-.3-.8-.3-1.1 0-.3.3-.3.8 0 1.1.3.3.8.3 1.1 0 .3-.3.3-.8 0-1.1zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8 0-4.41 3.59-8 8-8s8 3.59 8 8-3.59 8-8 8z"/></svg>
-      <b>Мобильный портал</b><span>Инструкции, PWA, запуск хоста</span>
-    </a>
-    <a class="card" href="https://github.com/kazitu-off/kiffy" target="_blank" rel="noopener">
-      <svg class="ic" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
-      <b>GitHub</b><span>Исходный код и issues</span>
-    </a>
-    <a class="card" href="https://github.com/kazitu-off/kiffy" target="_blank" rel="noopener">
-      <svg class="ic" viewBox="0 0 24 24"><path d="M11 15h2v2h-2zm0-8h2v6h-2zm1-5C6.47 2 2 6.5 2 12s4.47 10 10 10c5.53 0 10-4.5 10-10S17.53 2 12 2z"/></svg>
-      <b>PHP-хостинг</b><span>См. php-server/ — работает на shared-хостинге</span>
-    </a>
-  </div>
-
-  <footer>
-    Простой. Честный. Без рекламы.<br>
-    <code>python3 kiffy_server.py</code> — сервер на одном порту: чат + веб + WebSocket
-  </footer>
+<nav><a href="index.html"><img src="icon-192.png" width="32" height="32" alt="">Kiffy</a><a href="android.html">Для телефона</a><a href="https://github.com/kazitu-off/kiffy">GitHub</a></nav>
+<main>
+<header>
+<img src="icon-192.png" alt="">
+<h1>Kiffy</h1>
+<p>Общий чат и личные сообщения на вашем сервере.</p>
+<a class="cta" href="app.html"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 10.8c0 4.7-4.1 8.3-9.2 8.3-1.3 0-2.6-.2-3.7-.7L3 20.7l1.4-4.9A7.6 7.6 0 0 1 2.5 11c0-4.6 4.1-8.3 9.2-8.3s9.1 3.6 9.1 8.1ZM7.6 11h.1m3.9 0h.1m3.9 0h.1"/></svg>Открыть веб-чат</a>
+</header>
+<section aria-label="Загрузки и инструкции">
+<a class="row" href="windows.zip" download><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3.5h14q3 0 3 3v8q0 2.5-3 2.5H5q-3 0-3-2.5v-8q0-3 3-3ZM12 17v4m-5 0h10"/></svg><span>Windows<small>Приложение, CLI и сервер</small></span><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2q0 3 3 3h10q3 0 3-3v-2"/></svg></a>
+<a class="row" href="android.html"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 2h8q2.5 0 2.5 2.5v15q0 2.5-2.5 2.5H8q-2.5 0-2.5-2.5v-15Q5.5 2 8 2Zm2.5 17h3"/></svg><span>Телефон<small>Android APK и веб-версия для iPhone</small></span><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+<a class="row" href="kiffy_client.py" download><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14q3 0 3 3v10q0 3-3 3H5q-3 0-3-3V7q0-3 3-3Zm2 5 3 3-3 3m6 0h4"/></svg><span>Терминал<small>Клиент для Python</small></span><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2q0 3 3 3h10q3 0 3-3v-2"/></svg></a>
+<a class="row" href="kiffy_server.py" download><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v3q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Zm0 9h14q2 0 2 2v3q0 2-2 2H5q-2 0-2-2v-3q0-2 2-2Zm2-5.5h1m-1 9h1"/></svg><span>Свой сервер<small>Сервер для Python</small></span><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2q0 3 3 3h10q3 0 3-3v-2"/></svg></a>
+<a class="row" href="https://github.com/kazitu-off/kiffy/tree/main/php-server"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14.5 3l-5 18"/></svg><span>PHP-хостинг<small>Установка на вашем домене</small></span><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+<a class="row" href="kiffy-mobile.zip" download><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2q0 3 3 3h10q3 0 3-3v-2"/></svg><span>Мобильный комплект<small>APK и файлы для развёртывания</small></span><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2q0 3 3 3h10q3 0 3-3v-2"/></svg></a>
+</section>
+</main>
 </body>
 </html>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="1024" height="1024">
+  <defs>
+    <linearGradient id="ocean" x1=".22" y1="0" x2=".7" y2="1">
+      <stop stop-color="#57deff"/><stop offset=".48" stop-color="#148bff"/><stop offset="1" stop-color="#2249ed"/>
+    </linearGradient>
+    <linearGradient id="snow" x2=".2" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e7f8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="30" fill="url(#ocean)"/>
+  <path fill="#072cc0" opacity=".23" transform="translate(0 4)" d="M64 22C89 22 109 38 109 60S89 98 64 98Q56 98 49 96Q40 104 26 105Q23 105 25 102Q31 95 31 86C23 79 19 70 19 60C19 38 39 22 64 22Z"/>
+  <path fill="url(#snow)" fill-rule="evenodd" d="M64 22C89 22 109 38 109 60S89 98 64 98Q56 98 49 96Q40 104 26 105Q23 105 25 102Q31 95 31 86C23 79 19 70 19 60C19 38 39 22 64 22Z M74 35Q77 33 76 37L69 54H83Q87 54 84 58L54 86Q51 88 52 84L59 66H45Q41 66 44 62Z"/>
+</svg>

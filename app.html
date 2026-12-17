@@ -10,7 +10,7 @@
 <link rel="manifest" href="manifest.json">
 <title>Kiffy</title>
 <link rel="icon" type="image/png" href="icon.png">
-<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
 <style>
 /* ================= Material 3 (MD3) Minimalist Tokens ================= */
 :root {
@@ -115,16 +115,12 @@ body {
   user-select: none;
 }
 input, textarea, .msg-text, code { user-select: text; }
-svg.ic { width: 22px; height: 22px; fill: currentColor; flex: none; }
 button { font: inherit; color: inherit; background: none; border: none; cursor: pointer; }
 .hidden { display: none !important; }
 
 .app {
   height: 100%; height: 100dvh; display: grid;
   grid-template-columns: 80px 1fr; grid-template-areas: "rail main";
-}
-@media (min-width: 1200px) {
-  .app { grid-template-columns: 80px 1fr 340px; grid-template-areas: "rail main widgets"; }
 }
 @media (max-width: 840px) {
   .app { grid-template-columns: 1fr; grid-template-areas: "main"; }
@@ -147,7 +143,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   justify-content: center; transition: all var(--md-sys-motion);
 }
 .dest.active { color: var(--on-surface); font-weight: 500; }
-.dest.active .pill { background: var(--primary-container); color: var(--on-primary-container); }
+
 .dest span { font-size: 11px; }
 
 /* Bottom Navigation (Mobile) */
@@ -159,7 +155,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     z-index: 50; padding-bottom: env(safe-area-inset-bottom);
   }
   .bottomnav .dest { flex: 1; width: auto; justify-content: center; }
-  .bottomnav .dest.active .pill { width: 52px; }
+
   .main { padding-bottom: calc(62px + env(safe-area-inset-bottom)); }
 }
 
@@ -176,7 +172,6 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   font-size: 18px; font-weight: 500; display: flex; align-items: center; gap: 8px; min-width: 0;
   letter-spacing: -0.01em;
 }
-.topbar h1 .logo { color: var(--primary); }
 .topbar-actions { margin-left: auto; display: flex; align-items: center; gap: 4px; }
 
 .conn-pill {
@@ -222,7 +217,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .msg.sys { justify-content: center; }
 .msg.sys .bubble { background: none; border: none; color: var(--on-surface-variant); font-size: 11.5px; padding: 2px 10px; }
 .msg.global .bubble { background: var(--tertiary-container); color: var(--on-tertiary-container); border-color: transparent; }
-.msg.pm .bubble { background: var(--secondary-container); color: var(--on-secondary-container); border-color: transparent; }
+
 .msg.err .bubble { background: var(--error-container); color: var(--on-error-container); border-color: transparent; }
 
 .typingbar { min-height: 20px; padding: 0 16px; font-size: 11.5px; color: var(--primary); font-weight: 500; flex: none; }
@@ -234,7 +229,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   border-top: 1px solid var(--outline-v);
 }
 .chip-bar { display: flex; gap: 6px; flex-wrap: wrap; }
-.pm-chip, .anchor-chip {
+.anchor-chip {
   display: inline-flex; align-items: center; gap: 5px; background: var(--surface-c-high);
   color: var(--on-surface); border-radius: 10px; padding: 3px 8px; font-size: 11.5px;
   border: 1px solid var(--outline-v);
@@ -245,7 +240,8 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   display: flex; align-items: center; transition: border-color var(--md-sys-motion);
 }
 .textfield:focus-within { border-color: var(--primary); }
-.textfield input {
+.textfield textarea {
+  resize:none; max-height:140px;
   flex: 1; background: none; border: none; outline: none; color: var(--on-surface);
   font: inherit; padding: 11px 16px; min-width: 0;
 }
@@ -266,7 +262,6 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   font-size: 13px; font-weight: 600; color: var(--on-surface-variant);
   text-transform: uppercase; letter-spacing: .05em; display: flex; align-items: center; gap: 6px;
 }
-.card-title svg.ic { width: 16px; height: 16px; color: var(--primary); }
 
 .btn {
   border-radius: 12px; padding: 9px 16px; font-weight: 500; font-size: 13px;
@@ -291,15 +286,16 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .switch { position: relative; width: 44px; height: 26px; flex: none; }
 .switch input { position: absolute; opacity: 0; width: 100%; height: 100%; cursor: pointer; z-index: 2; margin: 0; }
 .switch .track {
-  position: absolute; inset: 0; border-radius: 13px; border: 1.5px solid var(--outline);
-  background: var(--surface-c-highest); transition: all var(--md-sys-motion);
+  position:absolute; inset:0; border-radius:13px;
+  background:var(--outline); transition: all var(--md-sys-motion);
 }
 .switch .thumb {
-  position: absolute; top: 50%; left: 4px; width: 14px; height: 14px; border-radius: 50%;
-  background: var(--outline); transform: translateY(-50%); transition: all var(--md-sys-motion);
+  position:absolute; top:2px; left:2px; width:22px; height:22px; border-radius:50%;
+  background:white; box-shadow:0 1px 4px #0003; transition:transform var(--md-sys-motion);
 }
-.switch input:checked ~ .track { background: var(--primary); border-color: var(--primary); }
-.switch input:checked ~ .thumb { left: 22px; width: 18px; height: 18px; background: var(--on-primary); }
+.switch input:checked ~ .track { background:#28b962 }
+.switch input:checked ~ .thumb { transform:translateX(18px) }
+.switch input:focus-visible ~ .track { outline:2px solid var(--primary); outline-offset:3px }
 
 .log-box {
   background: var(--surface-c-lowest); color: var(--on-surface); font-family: monospace; font-size: 11.5px;
@@ -377,11 +373,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
   background: var(--error); color: #FFFFFF; font-size: 10px;
   padding: 1px 6px; border-radius: 999px; font-weight: 700; min-width: 16px; text-align: center;
 }
-.chat-tab .tab-close {
-  display: inline-flex; align-items: center; justify-content: center;
-  width: 16px; height: 16px; border-radius: 50%; opacity: .6; margin-left: 2px;
-}
-.chat-tab .tab-close:hover { opacity: 1; background: rgba(0,0,0,.15); }
+
 
 /* Dedicated PM Header */
 .pm-header-bar {
@@ -425,55 +417,207 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
 .pm-notif-author { font-size: 12.5px; font-weight: 600; display: flex; align-items: center; gap: 5px; }
 .pm-notif-snippet { font-size: 11.5px; color: var(--on-surface-variant); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
-/* PM Badges */
-.pm-badge-chip {
-  font-size: 10px; font-weight: 600; padding: 1px 6px; border-radius: 6px;
-  background: var(--secondary-container); color: var(--on-secondary-container);
-  display: inline-block; margin-right: 4px; vertical-align: middle;
-}
-.msg.pm .bubble {
-  border-left: 3px solid var(--primary);
-}
 .msg-clickable { cursor: pointer; }
 .msg-clickable:hover { text-decoration: underline; }
+/* Entry and conversation layout */
+.scrim:not(.show) { visibility:hidden }
+/* Kiffy */
+.wall { position:absolute; inset:0; width:100%; height:100%; pointer-events:none }
+[data-theme=dark] .wall { filter:brightness(.34) saturate(1.35) }
+#dlgScrim { display:block; overflow:auto; background:var(--surface); padding:0; isolation:isolate }
+#dlgScrim .wall { position:fixed; z-index:-1 }
+.entry { display:flex; position:relative; min-height:100%; padding:28px; align-items:center; justify-content:center }
+#login { width:min(430px,100%); background:color-mix(in srgb,var(--surface) 87%,transparent); backdrop-filter:blur(36px) saturate(145%); -webkit-backdrop-filter:blur(36px) saturate(145%); border-radius:36px; box-shadow:0 24px 75px #223a8226,inset 0 1px 1px #ffffff80; padding:36px; position:relative; font-size:15px }
+#login .appIcon { display:block; width:78px; height:78px; margin:auto; filter:drop-shadow(0 6px 12px #146aef30) }
+#login h2 { font-size:32px; text-align:center; font-weight:680; letter-spacing:-.035em; margin:16px 0 3px }
+#login p { margin:0 auto 28px; font-size:15px; text-align:center; color:var(--on-surface-variant); text-wrap:balance }
+#dlgCancel { position:absolute; top:19px; right:19px; width:32px; height:32px; background:var(--surface-c); color:var(--on-surface-variant) }
+#dlgCancel .line { width:17px }
+.line { width:22px; height:22px; fill:none; stroke:currentColor; stroke-width:1.75; stroke-linecap:round; stroke-linejoin:round; flex:none }
+#login .field { position:relative; margin-bottom:16px }
+#login label { margin:0 0 6px 2px; font-size:14px; font-weight:550; color:var(--on-surface) }
+#login input,#login select { height:50px; font-size:16px; border-color:var(--outline-v); background:var(--surface-c-lowest); border-radius:14px }
+#login .field .line { position:absolute; left:15px; bottom:14px; color:var(--on-surface-variant) }
+#login svg + input { padding-left:48px }
+#login input:focus,#login select:focus { border-color:var(--primary); box-shadow:0 0 0 3px color-mix(in srgb,var(--primary) 12%,transparent) }
+input::placeholder,textarea::placeholder { color:var(--on-surface-variant); opacity:1 }
+#login summary { cursor:pointer; font-size:14px; font-weight:500; color:var(--on-surface-variant); padding:9px 2px; list-style:none; display:flex; align-items:center; gap:9px }
+#login summary::-webkit-details-marker { display:none }
+#login summary .line { width:19px }
+#login summary .line:last-child { margin-left:auto; width:16px; transition:transform .2s }
+#advanced[open] summary .line:last-child { transform:rotate(90deg) }
+#login summary:hover { color:var(--primary) }
+#advanced[open] summary { margin-bottom:14px }
+#dlgErr { color:var(--error); margin:12px 0; font-size:14px }
+#dlgErr:empty { margin:18px 0 }
+#login .btn { width:100%; font-size:16px; min-height:48px; border-radius:15px; font-weight:600; gap:10px }
+#login #hostLink { font-weight:500; margin:8px 0 -12px; font-size:15px }
+@media(max-width:540px) {
+  .entry { padding:calc(20px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom)) }
+  #login { padding:28px 22px; border-radius:30px }
+  #login h2 { font-size:29px }
+  #login .appIcon { width:68px; height:68px }
+}
+@media(prefers-reduced-motion:no-preference) {
+  .show #login { animation:arrive .36s cubic-bezier(.16,1,.3,1) }
+  @keyframes arrive { from { transform:translateY(12px) scale(.985); opacity:.5 } }
+}
+button:disabled { opacity:.55; cursor:default }
+button:focus-visible,summary:focus-visible { outline:2px solid var(--primary); outline-offset:2px }
+::selection { color:var(--on-primary); background:var(--primary) }
+* { scrollbar-width:thin; scrollbar-color:var(--outline-v) transparent; caret-color:var(--primary) }
+@media(prefers-reduced-motion:reduce) { * { transition:none!important; scroll-behavior:auto!important } }
+.scroll-view { width:min(100%,780px); margin-inline:auto; gap:16px; padding:20px }
+.thread { min-width:0; text-align:left }
+.thread small,.chat-tab .avatar { display:none }
+.chat-tabs-bar .btn { flex:none }
+.msg .bubble { font-size:15px; padding:9px 14px }
+.msg-text { white-space:pre-wrap }
+.msg .ts { font-size:11px; font-variant-numeric:tabular-nums }
+.messages { gap:10px; padding:18px; scroll-behavior:auto }
+.composer { padding:10px 16px max(16px,env(safe-area-inset-bottom)) }
+.textfield { min-width:0; border-radius:16px }
+.textfield textarea { font-size:15px; line-height:22px }
+@media(min-width:841px) {
+  #viewChat:has(#chatTabsBar:not(.hidden)) { display:grid; grid-template-columns:clamp(230px,23vw,340px) minmax(0,1fr); grid-template-rows:auto auto minmax(0,1fr) auto auto }
+  #pmHeaderBar { grid-area:1/2; padding:12px 24px }
+  #searchBox { grid-area:2/2 }
+  #messages { grid-area:3/2; padding:24px clamp(20px,4vw,70px) }
+  #typingBar { grid-area:4/2 }
+  #composer { grid-area:5/2; padding:14px 24px 20px }
+  #chatTabsBar { grid-area:1/1/6/2; flex-direction:column; padding:16px 10px; align-items:stretch; overflow:auto; border-right:1px solid var(--outline-v) }
+  .chat-tab { font-size:15px; padding:12px; gap:12px; border:0 }
+  .chat-tab .avatar { display:grid; place-items:center; border-radius:50%; flex:none }
+  .thread { flex:1 }
+  .thread small,.thread b { overflow:hidden; text-overflow:ellipsis; display:block }
+  .thread small { font-size:13px; font-weight:400; margin-top:3px }
+  .topbar { padding:12px 24px }
+  .rail { padding-top:18px; gap:12px }
+}
+.avatar { display:grid; place-items:center; border-radius:50%; font-weight:600 }
+#searchBox { display:flex; align-items:center; gap:10px; padding:8px 14px; background:var(--surface-c-low) }
+#query { min-width:0; flex:1; font:inherit; color:inherit; background:var(--surface); padding:9px 14px; border:1px solid var(--outline-v); border-radius:12px }
+#query:focus { outline:1px solid var(--primary) }
+#matches { color:var(--on-surface-variant); font-size:13px }
+#pmHeaderName { overflow:hidden; text-overflow:ellipsis; display:block; white-space:nowrap }
+@media(max-width:760px) {
+
+  .snack { bottom:100px }
+  .pm-header-bar { gap:5px; padding:6px 8px }
+}
+[data-palette=blue][data-theme=light] {
+  --primary:#0768df; --on-primary:white; --primary-container:#dcecff; --on-primary-container:#102242;
+  --surface:#fff; --on-surface:#141419; --on-surface-variant:#555965;
+  --surface-c-lowest:#fff; --surface-c-low:#f5f5f8; --surface-c:#eaeaf0;
+  --surface-c-high:#e2e4eb; --surface-c-highest:#fff; --outline:#c4c6cf; --outline-v:#14142f1c;
+}
+[data-palette=blue][data-theme=dark] {
+  --primary:#409cff; --on-primary:#061827; --primary-container:#123767; --on-primary-container:#f2f7ff;
+  --surface:#101116; --on-surface:#fafafd; --on-surface-variant:#b4b6c1;
+  --surface-c-lowest:#18191f; --surface-c-low:#191a20; --surface-c:#2a2b33;
+  --surface-c-high:#343640; --surface-c-highest:#292a31; --outline:#494b56; --outline-v:#ffffff22;
+  --inverse-surface:#eeeef2; --inverse-on-surface:#15151a;
+}
+[data-theme=dark] { color-scheme:dark }
+body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",sans-serif; font-size:15px }
+.appIcon { display:block; width:32px; height:32px }
+.rail,.bottomnav,.topbar,.pm-header-bar { background:var(--surface-c-low) }
+.rail { padding-block:22px; gap:14px }
+.dest { gap:3px; border-radius:14px; width:72px; min-height:50px; justify-content:center }
+.dest .pill { width:auto; height:28px; background:none }
+.dest.active,.dest:hover { color:var(--primary) }
+.dest .line { width:25px; height:25px; stroke-width:1.65 }
+.dest.active .line { stroke-width:2.1 }
+.dest span { font-size:11px; font-weight:500 }
+.topbar h1 { font-size:21px; font-weight:650; letter-spacing:-.03em }
+#btnConnectHeader,#findMessages,#btnPmBack,#showThreads { color:var(--primary) }
+.conn-pill { border:0; font-size:13px }
+.status-dot.on,.pm-online-dot { background:#32c461 }
+.messages { background:var(--surface); gap:9px }
+.msg .bubble { background:var(--surface-c); border:0; border-radius:21px; font-size:16px; padding:9px 15px; max-width:min(70ch,80%); line-height:1.4 }
+.msg.sys .bubble { background:none; font-size:12px; text-align:center; color:var(--on-surface-variant) }
+.msg.own .bubble { background:var(--primary); color:var(--on-primary); border-bottom-right-radius:6px }
+.msg:not(.own) .bubble { border-bottom-left-radius:6px }
+.msg.own .meta { color:inherit; justify-content:flex-end; float:right; margin:7px 0 0 10px }
+.msg.own .avatar,.msg.own .name { display:none }
+.msg .ts { opacity:.9 }
+.msg .meta .name { color:var(--primary); font-size:13px }
+.msg .avatar { margin-top:auto }
+.msg.own .msg-text { display:inline; overflow-wrap:anywhere }
+.composer { border:0; background:var(--surface); gap:0 }
+.chip-bar:not(:has(.anchor-chip.hidden)) { margin-bottom:8px }
+.composer-row { position:relative; max-width:1100px; width:100%; margin:auto }
+.textfield { border-color:var(--outline); background:var(--surface-c-lowest); border-radius:24px }
+.textfield textarea { padding:12px 53px 12px 17px; font-size:16px }
+.send-fab { position:absolute; right:6px; bottom:6px; width:36px; height:36px; border-radius:50% }
+.send-fab .line { width:24px; height:24px; stroke-width:2.5 }
+.scroll-view { background:var(--surface-c-low); width:100%; padding:22px max(16px,calc((100% - 720px)/2)); gap:20px }
+.card { border:0; border-radius:19px; background:var(--surface); padding:19px }
+.card-title { font-size:18px; font-weight:650; text-transform:none; letter-spacing:-.018em; color:var(--on-surface) }
+.kv,.person .pname { font-size:15px }
+.btn { min-height:40px; font-size:14px; border-radius:14px }
+.btn.tonal { background:var(--surface-c); border:0 }
+.btn:hover,.send-fab:hover { filter:brightness(.94) }
+[data-pal].active { box-shadow:inset 0 0 0 2px var(--primary) }
+.pm-header-name { font-size:16px }
+.pm-header-status { font-size:12px }
+#chatTabsBar { background:var(--surface-c-low); gap:3px }
+.chat-tab { background:none; border:none; font-size:16px; color:var(--on-surface); padding:13px 12px; gap:12px }
+.chat-tab .avatar { display:grid; place-items:center; flex:none }
+.chat-tab.active { background:var(--primary-container); color:var(--on-primary-container) }
+.thread { flex:1; display:block }
+.thread b,.thread small { text-overflow:ellipsis; display:block; overflow:hidden; font-weight:600 }
+.thread small { color:var(--on-surface-variant); font-size:14px; font-weight:400; margin-top:3px }
+.chat-tab .tab-unread { background:var(--primary); color:var(--on-primary); border-radius:20px; font-size:12px }
+#showThreads { display:none }
+.listTitle { font-size:26px; letter-spacing:-.035em; margin:5px 12px 10px }
+@media(max-width:840px) {
+  .bottomnav { height:calc(60px + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom) }
+  .main { padding-bottom:calc(60px + env(safe-area-inset-bottom)) }
+  .topbar { height:calc(55px + env(safe-area-inset-top)) }
+  .dest span { font-size:10px }
+  .bottomnav .dest { min-width:0 }
+  #chatTabsBar { flex-direction:column; align-items:stretch; overflow:auto; flex:1; padding:10px; background:var(--surface) }
+  .chat-tab.active { background:transparent; color:inherit }
+  .chat-tab { font-size:17px; min-height:72px; border-bottom:1px solid var(--outline-v); border-radius:0 }
+  .listTitle { font-size:32px; margin-bottom:0 }
+  body[data-view=chat][data-thread=open] :is(.bottomnav,.topbar,#chatTabsBar) { display:none }
+  body[data-view=chat][data-thread=open] .main { padding:0 }
+  body[data-thread=list] #viewChat > :not(#chatTabsBar) { display:none }
+  #showThreads { display:flex; width:36px }
+  #btnPmBack { display:none }
+  #pmHeaderBar { padding:calc(7px + env(safe-area-inset-top)) 9px 7px 3px; min-height:calc(58px + env(safe-area-inset-top)) }
+  .messages { padding:13px 12px }
+  .composer { padding:6px 10px max(9px, env(safe-area-inset-bottom)) }
+  .msg.own .bubble { max-width:86% }
+  .msg .bubble { padding:8px 13px }
+  .msg .meta .name { font-size:12px }
+  .scroll-view { padding:14px }
+  .card { padding:16px }
+  .field input, .field select { font-size:16px }
+  .pm-notif-toast { top:calc(10px + env(safe-area-inset-top)) }
+}
+[hidden]{display:none!important}
 </style>
 </head>
-<body data-view="chat" data-theme="dark" data-palette="sage">
+<body data-view="chat" data-theme="light" data-palette="blue">
 
 <div class="app">
-  <!-- Desktop Navigation Rail -->
-  <nav class="rail">
-    <button class="dest active" data-nav="chat" id="destChat">
-      <span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></span>
-      <span>Чат</span>
-    </button>
-    <button class="dest" data-nav="people" id="destPeople">
-      <span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
-      <span>Люди</span>
-    </button>
-    <button class="dest" data-nav="host" id="destHost">
-      <span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg></span>
-      <span>Хост</span>
-    </button>
-    <button class="dest" data-nav="customize" id="destCustomize">
-      <span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.22 19.58 10.57 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg></span>
-      <span>Стиль</span>
-    </button>
-    <button class="dest" data-nav="updates" id="destUpdates">
-      <span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 2.49-.95 4.83-2.85 6.74-3.9 3.89-10.21 3.89-14.11 0-3.9-3.89-3.9-10.23 0-14.12 3.9-3.89 10.21-3.89 14.11 0l2.85-2.93v8.33z"/></svg></span>
-      <span>Инфо</span>
-    </button>
+  <nav class="rail" aria-label="Навигация">
+    <button class="dest" data-nav="chat" id="destChat"><span class="pill"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 10.8c0 4.7-4.1 8.3-9.2 8.3-1.3 0-2.6-.2-3.7-.7L3 20.7l1.4-4.9A7.6 7.6 0 0 1 2.5 11c0-4.6 4.1-8.3 9.2-8.3s9.1 3.6 9.1 8.1ZM7.6 11h.1m3.9 0h.1m3.9 0h.1"/></svg></span><span>Чаты</span></button>
+    <button class="dest" data-nav="people" id="destPeople"><span class="pill"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M12.5 8a3.7 3.7 0 1 1-7.4 0 3.7 3.7 0 0 1 7.4 0ZM2 20c0-3.3 2.6-5.3 6.8-5.3s6.8 2 6.8 5.3ZM16 5a3.3 3.3 0 0 1 0 6.5M18 15c2.6.5 4 2.3 4 5h-3"/></svg></span><span>Люди</span></button>
+    <button class="dest" data-nav="host" id="destHost"><span class="pill"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M9.6 14.5a3.4 3.4 0 1 1 4.8 0L12 21ZM6.9 16.4a7.3 7.3 0 1 1 10.2 0M4.4 19A10.7 10.7 0 0 1 3.8 5m16.4 0a10.7 10.7 0 0 1-.6 14"/></svg></span><span>Хост</span></button>
+    <button class="dest" data-nav="customize" id="destCustomize"><span class="pill"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h5m5 0h8M11 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm7 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm-5 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z"/></svg></span><span>Настройки</span></button>
+    <button class="dest" data-nav="updates" id="destUpdates"><span class="pill"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M21.5 12a9.5 9.5 0 1 1-19 0 9.5 9.5 0 1 1 19 0ZM12 11v5m0-9v.3"/></svg></span><span>Инфо</span></button>
     <div class="rail-spacer"></div>
-    <button class="iconbtn" id="btnThemeToggle" title="Тема">
-      <svg class="ic" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.389 5.389 0 0 1-4.4 2.26 5.403 5.403 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
-    </button>
+    <button class="iconbtn" id="btnThemeToggle" title="Сменить тему"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.7 14.3A9 9 0 0 1 9.7 3.2a9 9 0 1 0 11 11.1Z"/></svg></button>
   </nav>
 
   <main class="main">
     <!-- Topbar -->
     <header class="topbar">
       <h1>
-        <svg class="ic logo" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        <img class="appIcon" src="icon-192.png" alt="">
         <span>Kiffy</span>
       </h1>
       
@@ -483,17 +627,15 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
           <span id="connLabel">Офлайн</span>
           <span id="connLatency" style="opacity:.7;font-size:10.5px"></span>
         </button>
-        <button class="iconbtn" id="btnConnectHeader" title="Подключиться"><svg class="ic" viewBox="0 0 24 24"><path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/></svg></button>
+        <button class="iconbtn" id="btnConnectHeader" title="Новый диалог"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M13 4H6a3 3 0 0 0-3 3v11a3 3 0 0 0 3 3h11a3 3 0 0 0 3-3v-7M10 11l8-8a2.1 2.1 0 0 1 3 3l-8 8-4 1Z"/></svg></button>
       </div>
     </header>
 
     <!-- 1. CHAT VIEW -->
     <section id="viewChat" class="view">
-      <!-- Dedicated PM Header (Active when inside a PM thread) -->
       <div class="pm-header-bar hidden" id="pmHeaderBar">
-        <button class="pm-back-btn" id="btnPmBack" title="Назад в общий чат">
-          <svg class="ic" viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/></svg>
-        </button>
+        <button class="iconbtn" id="showThreads" title="К списку чатов"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
+        <button class="pm-back-btn" id="btnPmBack" title="Назад в общий чат"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button>
         <div id="pmHeaderAvatar"></div>
         <div class="pm-header-info">
           <div class="pm-header-name" id="pmHeaderName">Alice</div>
@@ -502,19 +644,24 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
             <span id="pmHeaderSub">Личные сообщения</span>
           </div>
         </div>
+        <button class="iconbtn" id="findMessages" title="Поиск по сообщениям (Ctrl+F)" aria-label="Поиск по сообщениям"><svg class="line" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg></button>
         <button class="btn text" id="btnPmCloseThread" style="font-size:12px;padding:4px 8px" title="Закрыть диалог">Закрыть</button>
       </div>
 
-      <!-- Horizontal Dialog Switcher Bar (# Общий чат, Alice, Bob) -->
+      <div id="searchBox" hidden>
+        <input type="search" id="query" placeholder="Поиск в этом чате" aria-label="Поиск в этом чате">
+        <span id="matches" role="status"></span>
+        <button id="endSearch" class="btn text">Готово</button>
+      </div>
       <div class="chat-tabs-bar hidden" id="chatTabsBar"></div>
 
       <div class="empty" id="emptyState" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:var(--on-surface-variant);padding:24px;text-align:center">
-        <svg class="ic logo" style="width:54px;height:54px;color:var(--primary)" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
+        <img class="appIcon" src="icon-192.png" alt="">
         <h2 style="color:var(--on-surface);font-size:20px;font-weight:500">Kiffy Messenger</h2>
         <p style="max-width:320px;font-size:13px">Минималистичный мессенджер без рекламы. Поддерживает личные сообщения (ЛС), PHP long-polling, WebSocket и локальный хост.</p>
         <div style="display:flex;gap:8px;margin-top:6px">
           <button class="btn filled" id="btnConnectEmpty">Подключиться</button>
-          <button class="btn tonal" id="btnHostTabEmpty">⚡ Мой хост</button>
+          <button class="btn tonal" id="btnHostTabEmpty">Мой хост</button>
         </div>
       </div>
 
@@ -524,16 +671,16 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
       <div class="composer hidden" id="composer">
         <div class="chip-bar">
           <div class="anchor-chip hidden" id="anchorChip">
-            <span>⚓ Закреп: </span><b id="anchorTarget"></b>
-            <button id="anchorClose" style="cursor:pointer;margin-left:4px">✕</button>
+            <span>Закреп: </span><b id="anchorTarget"></b>
+            <button id="anchorClose" aria-label="Снять закрепление" style="cursor:pointer;margin-left:4px"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
           </div>
         </div>
 
         <div class="composer-row">
           <div class="textfield">
-            <input id="input" maxlength="16000" autocomplete="off" placeholder="Сообщение… (/help — команды)">
+            <textarea rows="1" id="input" maxlength="16000" aria-label="Сообщение" placeholder="Сообщение в общий чат…"></textarea>
           </div>
-          <button class="send-fab" id="btnSend" title="Отправить"><svg class="ic" viewBox="0 0 24 24"><path d="M2.01 21 23 12 2.01 3 2 10l15 2-15 2z"/></svg></button>
+          <button class="send-fab" id="btnSend" title="Отправить"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 19V5m-6 6 6-6 6 6"/></svg></button>
         </div>
       </div>
     </section>
@@ -553,13 +700,21 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     <section id="viewHost" class="view hidden scroll-view">
       <div class="card">
         <div class="card-header">
-          <span class="card-title">Локальный Хост</span>
+          <span class="card-title">Локальный сервер</span>
           <span class="badge warn" id="hostEngineStatus">Остановлен</span>
         </div>
         <p style="font-size:12.5px;color:var(--on-surface-variant)">
-          Запустите сервер прямо на телефоне. Друзья в вашей сети Wi-Fi или мобильной точке доступа смогут подключиться к вам.
+          Сервер будет доступен в локальной сети до закрытия приложения. Используйте доверенную сеть. Соединение без PSK.
         </p>
 
+        <div class="field">
+          <label for="hCfgPort">Порт</label>
+          <input id="hCfgPort" type="number" min="1024" max="65535" value="8888">
+        </div>
+        <div class="field">
+          <label for="hCfgAdminPw">Пароль администратора</label>
+          <input id="hCfgAdminPw" type="password" autocomplete="new-password" placeholder="Задайте пароль">
+        </div>
         <div class="kv">
           <span class="k">Время работы</span>
           <span class="v" id="hostUptime">Не запущен</span>
@@ -576,32 +731,20 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
         
         <div class="kv">
           <span class="k">Локально</span>
-          <span class="v"><code>127.0.0.1:8888</code></span>
+          <span class="v"><code id="hostLocal">—</code></span>
         </div>
         <div class="kv">
           <span class="k">В сети (LAN / Wi-Fi)</span>
-          <span class="v"><code id="hostLanIp">127.0.0.1:8888</code></span>
+          <span class="v"><code id="hostLanIp">—</code></span>
         </div>
         <div class="kv">
           <span class="k">Веб-ссылка</span>
-          <span class="v" id="hostWebLink" style="font-size:12px;color:var(--primary);cursor:pointer">Копировать ссылку</span>
+          <span class="v" id="hostWebLink" style="font-size:12px;color:var(--primary);cursor:pointer">—</span>
         </div>
 
         <div style="display:flex;gap:8px;margin-top:4px">
-          <button class="btn tonal" id="btnCopyInvite" style="flex:1">📋 Скопировать ссылку</button>
+          <button class="btn tonal" id="btnCopyInvite" style="flex:1">Скопировать ссылку</button>
           <button class="btn outlined" id="btnShareInvite">Поделиться</button>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title">Параметры сервера</div>
-        <div class="field">
-          <label>Порт</label>
-          <input id="hCfgPort" type="number" value="8888">
-        </div>
-        <div class="field">
-          <label>Пароль администратора</label>
-          <input id="hCfgAdminPw" type="password" value="admin123">
         </div>
       </div>
 
@@ -617,11 +760,12 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     <!-- 4. CUSTOMIZE VIEW (MD3 MINIMALISM) -->
     <section id="viewCustomize" class="view hidden scroll-view">
       <div class="card">
-        <div class="card-title">Цветовая гамма (Material 3)</div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
-          <button class="btn tonal" data-pal="sage" style="flex:1">🌿 Шалфей</button>
-          <button class="btn tonal" data-pal="slate" style="flex:1">🌑 Графит</button>
-          <button class="btn tonal" data-pal="sand" style="flex:1">🌾 Песочный</button>
+        <div class="card-title">Цвет акцента</div>
+        <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px">
+          <button class="btn tonal" data-pal="blue" style="flex:1">Синий</button>
+          <button class="btn tonal" data-pal="sage" style="flex:1">Шалфей</button>
+          <button class="btn tonal" data-pal="slate" style="flex:1">Графит</button>
+          <button class="btn tonal" data-pal="sand" style="flex:1">Песочный</button>
         </div>
       </div>
 
@@ -638,9 +782,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
         </div>
 
         <div class="kv">
-          <span class="k">AMOLED Pure Black</span>
+          <span class="k">Чёрный фон OLED</span>
           <label class="switch">
-            <input type="checkbox" id="swAmoled">
+            <input type="checkbox" id="swAmoled" aria-label="Чёрный фон OLED">
             <span class="track"></span><span class="thumb"></span>
           </label>
         </div>
@@ -648,7 +792,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
         <div class="kv">
           <span class="k">Звуковые сигналы</span>
           <label class="switch">
-            <input type="checkbox" id="swSound" checked>
+            <input type="checkbox" id="swSound" aria-label="Звуковые сигналы" checked>
             <span class="track"></span><span class="thumb"></span>
           </label>
         </div>
@@ -656,7 +800,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
         <div class="kv">
           <span class="k">Виброотклик</span>
           <label class="switch">
-            <input type="checkbox" id="swVibrate" checked>
+            <input type="checkbox" id="swVibrate" aria-label="Виброотклик" checked>
             <span class="track"></span><span class="thumb"></span>
           </label>
         </div>
@@ -668,12 +812,11 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
       <div class="card">
         <div class="card-header">
           <span class="card-title">О приложении</span>
-          <span class="badge ok">v2.2.0</span>
+          <span class="badge ok">v3.0.0</span>
         </div>
 
-        <div class="kv"><span class="k">Версия</span><span class="v">v2.2.0 Mobile</span></div>
-        <div class="kv"><span class="k">Размер сборки</span><span class="v">&lt; 1 МБ (APK 5.3 МБ)</span></div>
-        <div class="kv"><span class="k">Статус</span><span class="v" id="updateStatusText">Актуальная версия</span></div>
+        <div class="kv"><span class="k">Версия</span><span class="v">Kiffy 3</span></div>
+        <div class="kv"><span class="k">Статус</span><span class="v" id="updateStatusText">Не проверено</span></div>
 
         <div style="display:flex;gap:8px;margin-top:6px">
           <button class="btn filled" id="btnCheckUpdate">Проверить обновления</button>
@@ -685,96 +828,75 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
         <div class="card-title">Загрузки для Android</div>
         <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
           <a class="btn filled" href="kiffy.apk" download style="text-decoration:none">
-            ⬇ Скачать готовый kiffy.apk (5.3 МБ)
+            Скачать готовый kiffy.apk
           </a>
           <a class="btn tonal" href="kiffy-mobile.zip" download style="text-decoration:none">
-            📦 Скачать исходники kiffy-mobile.zip (71 КБ)
+            Скачать комплект для телефона
           </a>
         </div>
       </div>
     </section>
 
-    <!-- Mobile Bottom Navigation -->
-    <nav class="bottomnav">
-      <button class="dest active" data-nav="chat">
-        <span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg></span>
-        <span>Чат</span>
-      </button>
-      <button class="dest" data-nav="people">
-        <span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></span>
-        <span>Люди</span>
-      </button>
-      <button class="dest" data-nav="host">
-        <span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M7 2v11h3v9l7-12h-4l4-8z"/></svg></span>
-        <span>Хост</span>
-      </button>
-      <button class="dest" data-nav="customize">
-        <span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3c-4.97 0-9 4.03-9 9 0 2.12.74 4.07 1.97 5.61L4.35 19.4c-.39.39-.39 1.02 0 1.41.39.39 1.02.39 1.41 0l1.9-1.9C9.22 19.58 10.57 20 12 20c4.97 0 9-4.03 9-9s-4.03-9-9-9zm0 15c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/></svg></span>
-        <span>Стиль</span>
-      </button>
-      <button class="dest" data-nav="updates">
-        <span class="pill"><svg class="ic" viewBox="0 0 24 24"><path d="M21 10.12h-6.78l2.74-2.82c-2.73-2.7-7.15-2.8-9.88-.1-2.73 2.71-2.73 7.08 0 9.79s7.15 2.71 9.88 0C18.32 15.65 19 14.08 19 12.1h2c0 2.49-.95 4.83-2.85 6.74-3.9 3.89-10.21 3.89-14.11 0-3.9-3.89-3.9-10.23 0-14.12 3.9-3.89 10.21-3.89 14.11 0l2.85-2.93v8.33z"/></svg></span>
-        <span>Инфо</span>
-      </button>
-    </nav>
+    <nav class="bottomnav" aria-label="Навигация"></nav>
   </main>
 
-  <aside class="widgets hidden" id="sideWidgets" style="padding:16px;overflow-y:auto;display:flex;flex-direction:column;gap:10px">
-    <div class="card">
-      <div class="card-title">Сервер</div>
-      <div class="kv"><span class="k">Адрес</span><span class="v" id="sideServerAddr">—</span></div>
-      <div class="kv"><span class="k">Транспорт</span><span class="v" id="sideTransportBadge"><span class="badge ok">WS</span></span></div>
-      <div class="kv"><span class="k">Задержка</span><span class="v" id="sideLatency">—</span></div>
-      <button class="btn tonal" id="btnSideGlobal" style="margin-top:4px">📢 Объявление (Admin)</button>
-    </div>
-  </aside>
+
 </div>
 
 <!-- ================= CONNECT DIALOG ================= -->
-<div class="scrim" id="dlgScrim">
-  <div class="dialog" role="dialog" aria-modal="true">
-    <h2>
-      <svg class="ic logo" style="color:var(--primary)" viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z"/></svg>
-      Подключение
-    </h2>
-    <div class="sub">Введите адрес любого сервера (включая PHP hosting и WebSocket)</div>
-
-    <div class="field">
-      <label>Сервер</label>
-      <input id="fServer" spellcheck="false" placeholder="https://myserver.infy.click или 127.0.0.1:8888">
-      <div class="hint">Поддерживается прямо https://myserver.infy.click, IP:порт или домен</div>
-    </div>
-
-    <div class="field">
-      <label>Тип подключения (Транспорт)</label>
-      <select id="selTransport">
-        <option value="auto">🚀 Авто-определение (рекомендуется)</option>
-        <option value="poll">🌐 PHP Long-Polling (myserver.infy.click / api.php)</option>
-        <option value="ws">⚡ WebSocket (ws:// или wss://)</option>
-      </select>
-    </div>
-
-    <div class="field">
-      <label>Имя пользователя</label>
-      <input id="fUser" maxlength="20" spellcheck="false" autocomplete="off" placeholder="alice">
-    </div>
-
-    <div class="field" id="fAdminWrap">
-      <label>Пароль админа (для ника admin)</label>
-      <input id="fAdmin" type="password" autocomplete="off">
-    </div>
-
-    <div class="field">
-      <label>PSK-пароль комнаты (опционально)</label>
-      <input id="fPsk" type="password" autocomplete="off" placeholder="Если на сервере включён --psk">
-    </div>
-
-    <div class="err" id="dlgErr"></div>
-
-    <div class="row">
-      <button class="btn text" id="dlgCancel">Отмена</button>
-      <button class="btn filled" id="dlgConnect">Войти</button>
-    </div>
+<div class="scrim" id="dlgScrim" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+<svg class="wall" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky" x1="0" x2=".95" y2=".75"><stop stop-color="#b3dfff"/><stop offset=".48" stop-color="#eff4ff"/><stop offset="1" stop-color="#c1bffa"/></linearGradient>
+ <linearGradient id="wave" x1=".03" y1=".9" x2=".68" y2=".16"><stop stop-color="#3778fc"/><stop offset=".47" stop-color="#88cfff"/><stop offset=".87" stop-color="#f6fbff"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/></linearGradient>
+ <linearGradient id="surf" x1=".08" y1=".9" x2="1" y2=".2"><stop stop-color="#98f2ff"/><stop offset=".4" stop-color="#608cfa"/><stop offset=".78" stop-color="#9f95fc"/><stop offset="1" stop-color="#fce8ff"/></linearGradient>
+ <linearGradient id="edge" x1=".4" y1=".05" x2=".6" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset=".4" stop-color="#b3dfff" stop-opacity=".4"/><stop offset="1" stop-color="#4f77ff" stop-opacity=".65"/></linearGradient>
+</defs>
+<path fill="url(#sky)" d="M0 0h1440v900H0z"/>
+<path fill="url(#wave)" d="M0 86C260 399 414 390 691 502S1177 415 1440 63V900H0Z"/>
+<path fill="url(#surf)" d="M0 654C335 930 925 620 1103 405S1360 165 1440 139V900H0Z"/>
+<path fill="url(#edge)" d="M0 291C320 611 539 448 849 660S1282 834 1440 666V900H0Z"/>
+<path fill="url(#wave)" opacity=".55" d="M0 752C387 1047 820 678 1064 672S1304 531 1440 484V900H0Z"/>
+</svg>
+  <div class="entry">
+    <form id="login" aria-labelledby="loginTitle">
+      <button id="dlgCancel" type="button" class="iconbtn" title="Закрыть" aria-label="Закрыть"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
+      <img class="appIcon" src="icon-192.png" alt="">
+      <h2 id="loginTitle">Войти в Kiffy</h2>
+      <p>Введите адрес сервера и своё имя</p>
+      <div class="field">
+        <label for="fServer">Адрес сервера</label>
+        <svg class="line" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="7" rx="2"/><rect x="3" y="13" width="18" height="7" rx="2"/><path d="M7 7.5h1M7 16.5h1"/></svg>
+        <input id="fServer" spellcheck="false" autocapitalize="none" inputmode="url" placeholder="Домен или IP:порт" required>
+      </div>
+      <div class="field">
+        <label for="fUser">Имя пользователя</label>
+        <svg class="line" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 7 0 0116 0"/></svg>
+        <input id="fUser" maxlength="20" autocapitalize="none" autocorrect="off" spellcheck="false" autocomplete="username" placeholder="Например, alex" required>
+      </div>
+      <div class="field" id="fAdminWrap" hidden>
+        <label for="fAdmin">Пароль администратора</label>
+        <input id="fAdmin" type="password" autocomplete="off">
+      </div>
+      <details id="advanced">
+        <summary><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h5m5 0h8M11 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm7 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm-5 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Z"/></svg>Параметры подключения<svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></summary>
+        <div class="field">
+          <label for="selTransport">Протокол</label>
+          <select id="selTransport">
+            <option value="auto">Автоматически</option>
+            <option value="ws">WebSocket</option>
+            <option value="poll">PHP Long-Polling</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="fPsk">Пароль сервера (PSK)</label>
+          <input id="fPsk" type="password" autocomplete="off" placeholder="Если включено шифрование">
+        </div>
+      </details>
+      <div id="dlgErr" role="status"></div>
+      <button id="dlgConnect" class="btn filled">Подключиться</button>
+      <button id="hostLink" type="button" class="btn text">Как запустить свой сервер</button>
+    </form>
   </div>
 </div>
 
@@ -788,7 +910,7 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     <div class="pm-notif-snippet" id="pmNotifSnippet">Привет!</div>
   </div>
   <button class="btn tonal" id="btnPmNotifOpen" style="padding:4px 10px;font-size:12px">Открыть</button>
-  <button class="iconbtn" id="btnPmNotifDismiss" style="width:28px;height:28px;font-size:13px">✕</button>
+  <button class="iconbtn" id="btnPmNotifDismiss" aria-label="Скрыть уведомление" style="width:28px;height:28px;font-size:13px"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button>
 </div>
 
 <!-- ================= USER PROFILE SHEET / DIALOG ================= -->
@@ -798,9 +920,9 @@ button { font: inherit; color: inherit; background: none; border: none; cursor: 
     <h2 id="upName" style="justify-content:center;font-size:18px">Alice</h2>
     <div class="sub" id="upStatus" style="margin-bottom:14px">В сети • Участник</div>
     <div style="display:flex;flex-direction:column;gap:8px;margin-top:4px">
-      <button class="btn filled" id="btnUpSendPm">💬 Написать в ЛС</button>
-      <button class="btn tonal" id="btnUpAnchor">⚓ Закрепить быстрые сообщения</button>
-      <button class="btn outlined" id="btnUpCopy">📋 Скопировать имя</button>
+      <button class="btn filled" id="btnUpSendPm">Написать в ЛС</button>
+      <button class="btn tonal" id="btnUpAnchor">Закрепить быстрые сообщения</button>
+      <button class="btn outlined" id="btnUpCopy">Скопировать имя</button>
       <button class="btn text" id="btnUpClose">Закрыть</button>
     </div>
   </div>
@@ -840,6 +962,7 @@ const AudioEngine = {
   },
   vibrate(ms = 20) {
     if (!document.getElementById("swVibrate").checked) return;
+    if (window.AndroidHost?.vibrate) return window.AndroidHost.vibrate(Array.isArray(ms) ? ms[0] : ms);
     if (navigator.vibrate) {
       try { navigator.vibrate(ms); } catch(e) {}
     }
@@ -848,7 +971,7 @@ const AudioEngine = {
 
 /* Fernet Crypto (WebCrypto) */
 const b64u = {
-  enc: buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,""),
+  enc: buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g,"-").replace(/\//g,"_"),
   dec: str => {
     str = str.replace(/-/g,"+").replace(/_/g,"/");
     while (str.length % 4) str += "=";
@@ -866,8 +989,9 @@ async function fernetEncrypt(obj){
   const data = new TextEncoder().encode(JSON.stringify(obj));
   const iv = crypto.getRandomValues(new Uint8Array(16));
   const ct = new Uint8Array(await crypto.subtle.encrypt({name:"AES-CBC", iv}, S.cipherKey.enc, data));
-  const body = new Uint8Array(17 + ct.length);
-  body[0] = 0x80; body.set(iv, 1); body.set(ct, 17);
+  const body = new Uint8Array(25 + ct.length);
+  body[0] = 0x80; new DataView(body.buffer).setUint32(5, Math.floor(Date.now()/1000));
+  body.set(iv, 9); body.set(ct, 25);
   const mac = new Uint8Array(await crypto.subtle.sign("HMAC", S.cipherKey.sign, body));
   const token = new Uint8Array(body.length + 32);
   token.set(body); token.set(mac, body.length);
@@ -879,22 +1003,22 @@ async function fernetDecrypt(tokenStr){
   const mac = tok.slice(tok.length - 32);
   const ok = await crypto.subtle.verify("HMAC", S.cipherKey.sign, mac, tok.slice(0, tok.length - 32));
   if (!ok) throw new Error("bad hmac");
-  const iv = tok.slice(1, 17);
-  const pt = await crypto.subtle.decrypt({name:"AES-CBC", iv}, S.cipherKey.enc, tok.slice(17, tok.length - 32));
+  const iv = tok.slice(9, 25);
+  const pt = await crypto.subtle.decrypt({name:"AES-CBC", iv}, S.cipherKey.enc, tok.slice(25, tok.length - 32));
   return JSON.parse(new TextDecoder().decode(pt));
 }
 
 /* Client State */
 const S = {
-  ws: null, connected: false, everConnected: false, reconnect: false,
+  ws: null, connected: false, reconnectTimer: null,
   transport: "ws", apiBase: "", token: null, since: 0,
   server: "", user: "", psk: null, admin: false, anchor: null,
   cipherKey: null, users: [], typingUsers: new Map(),
   latencies: [], retry: 0, closedByUs: false,
   
   // Real Private Messaging Engine
-  conversations: new Map(), // key: 'public' or partnerName.toLowerCase()
-  activeChat: "public"      // 'public' or partnerName.toLowerCase()
+  conversations: new Map(),
+  activeChat: "#public"
 };
 
 const $ = id => document.getElementById(id);
@@ -910,10 +1034,34 @@ function setView(viewName) {
   document.querySelectorAll(".dest").forEach(d => {
     d.classList.toggle("active", d.dataset.nav === viewName);
   });
-  if (viewName === "chat" && S.connected) inputEl.focus();
+  if (viewName === "chat" && S.connected) { resizeInput(); if (!compact.matches) inputEl.focus(); }
 }
 function capitalize(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
-document.querySelectorAll(".dest").forEach(d => d.onclick = () => setView(d.dataset.nav));
+const compact = matchMedia("(max-width:840px)");
+for (const item of document.querySelectorAll(".rail .dest")) {
+  const copy = item.cloneNode(true);
+  copy.removeAttribute("id");
+  document.querySelector(".bottomnav").append(copy);
+}
+function showThreads() {
+  inputEl.blur();
+  document.body.dataset.thread = "list";
+  renderChatTabs();
+}
+$("showThreads").onclick = showThreads;
+document.querySelectorAll(".dest").forEach(d => d.onclick = () => {
+  setView(d.dataset.nav);
+  if (d.dataset.nav === "chat" && S.connected) showThreads();
+});
+window.kiffyBack = () => {
+  if ($("userProfileScrim").classList.contains("show")) $("userProfileScrim").classList.remove("show");
+  else if ($("dlgScrim").classList.contains("show") && !$("dlgCancel").disabled) closeDialog();
+  else if (document.body.dataset.view !== "chat") { setView("chat"); if (S.connected) showThreads(); }
+  else if (!$("searchBox").hidden) toggleSearch(false);
+  else if (document.body.dataset.thread === "open") showThreads();
+  else return false;
+  return true;
+};
 
 function snack(text){
   const s = $("snack");
@@ -936,9 +1084,7 @@ function setStatus(mode, latency = null){
     label.textContent = "Офлайн";
     latEl.textContent = "";
   }
-  $("sideServerAddr").textContent = S.server || location.host || "—";
-  $("sideLatency").textContent = latency !== null ? `${latency} ms` : "—";
-  $("sideTransportBadge").innerHTML = `<span class="badge ${S.transport === 'poll' ? 'info' : 'ok'}">${S.transport.toUpperCase()}</span>`;
+
 }
 
 /* ================= URL Parser & Server Detection ================= */
@@ -950,12 +1096,11 @@ function parseServerUrl(input) {
   str = str.replace(/\/api\.php.*$/i, "").replace(/\/ws\/?$/i, "").replace(/\/+$/, "");
 
   let scheme = "";
-  let explicitHttp = false;
   if (/^https:\/\//i.test(str)) {
-    scheme = "https"; explicitHttp = true;
+    scheme = "https";
     str = str.replace(/^https:\/\//i, "");
   } else if (/^http:\/\//i.test(str)) {
-    scheme = "http"; explicitHttp = true;
+    scheme = "http";
     str = str.replace(/^http:\/\//i, "");
   } else if (/^wss:\/\//i.test(str)) {
     scheme = "https";
@@ -972,106 +1117,112 @@ function parseServerUrl(input) {
   const httpBase = `${scheme}://${host}`;
   const wsBase = `${scheme === "https" ? "wss" : "ws"}://${host}/ws`;
 
-  return { host, httpBase, wsBase, explicitHttp };
+  return { host, httpBase, wsBase };
 }
 
 /* ================= Connection Logic ================= */
 async function connect(serverInput, user, psk, adminPw){
-  S.closedByUs = false;
-  S.user = user; S.psk = psk || null;
-  S.token = null; S.since = 0; S.cipherKey = null;
-  setStatus("wait");
-
   const target = parseServerUrl(serverInput);
+  const mode = $("selTransport").value;
+  if (mode === "poll" && psk) throw new Error("PSK доступен только через WebSocket");
+  clearTimeout(S.reconnectTimer);
+  S.ws?.close();
+  S.ws = null;
+  if (S.user !== user || S.server !== target.httpBase) {
+    delete document.body.dataset.thread;
+    S.conversations.clear();
+    $("query").value = "";
+    $("searchBox").hidden = true;
+    S.activeChat = "#public";
+    inputEl.value = "";
+    $("pmNotifToast").classList.add("hidden");
+    $("messages").replaceChildren();
+    $("chatTabsBar").replaceChildren();
+    $("pmHeaderBar").classList.add("hidden");
+    $("emptyState").classList.remove("hidden");
+    $("composer").classList.add("hidden");
+    $("messages").classList.add("hidden");
+    setUsers([]);
+  }
+  S.anchor = null;
+  $("anchorChip").classList.add("hidden");
+  S.closedByUs = false;
+  S.connected = false;
+  inputEl.disabled = $("btnSend").disabled = true;
+  S.user = user;
+  S.psk = psk;
+  S.token = S.cipherKey = null;
   S.server = target.httpBase;
-
-  const mode = $("selTransport").value; // auto, poll, ws
-  HostLog.add(`Подключение к ${target.host} (режим: ${mode})`, "info");
-
-  // If user selected PHP poll, or typed https/http or infy.click
-  const isLikelyPhp = mode === "poll" || target.explicitHttp || target.host.includes("infy.click") || target.host.includes(".php");
-
-  if (isLikelyPhp && mode !== "ws") {
-    // 1. Try PHP Long-Polling via api.php
-    try {
-      HostLog.add(`Тестирование PHP api.php на ${target.httpBase}...`, "info");
-      await connectPoll(target.httpBase, user, adminPw);
-      S.transport = "poll";
-      setStatus("on");
-      return true;
-    } catch(err) {
-      if (mode === "poll") throw err; // User forced poll mode, return error
-      HostLog.add("PHP Long-Polling недоступен, пробуем WebSocket...", "warn");
-    }
-  }
-
-  // 2. Try WebSocket
+  S.latencies = [];
+  S.typingUsers.clear();
+  setStatus("wait");
+  HostLog.add("Подключение к " + target.host);
   if (mode !== "poll") {
+    S.transport = "ws";
     try {
-      await connectWs(target.wsBase, user, psk, adminPw);
-      S.transport = "ws";
-      setStatus("on");
-      return true;
-    } catch(wsErr) {
-      if (mode === "ws") throw wsErr;
-      // If WebSocket failed, fallback to PHP polling
-      HostLog.add(`WebSocket не ответил, попытка PHP long-polling: ${target.httpBase}`, "warn");
-      await connectPoll(target.httpBase, user, adminPw);
-      S.transport = "poll";
-      setStatus("on");
-      return true;
+      return await connectWs(target.wsBase, user, psk, adminPw);
+    } catch (error) {
+      if (mode === "ws" || psk || !error.noWs) throw error;
     }
   }
-
-  throw new Error("Не удалось подключиться к серверу");
+  await connectPoll(target.httpBase, user, adminPw);
 }
 
-/* WebSocket Transport */
-async function connectWs(wsUrl, user, psk, adminPw){
-  let ws;
-  try {
-    ws = new WebSocket(wsUrl);
-  } catch(e) {
-    throw Object.assign(new Error("Недопустимый адрес WebSocket"), {noWs: true});
-  }
-  S.ws = ws;
-
-  await new Promise((res, rej) => {
-    ws.onopen = res;
-    ws.onerror = () => rej(Object.assign(new Error("Ошибка подключения к WebSocket"), {noWs: true}));
-    setTimeout(() => rej(Object.assign(new Error("Таймаут WebSocket"), {noWs: true})), 5000);
-  });
-
-  ws.onmessage = async ev => {
-    let m = ev.data;
-    if (m instanceof ArrayBuffer) m = new TextDecoder().decode(m);
-    if (S.cipherKey) {
-      try { m = await fernetDecrypt(m); } catch(e){ return; }
+function connectWs(url, user, psk, adminPw) {
+  return new Promise((resolve, reject) => {
+    const ws = new WebSocket(url);
+    S.ws = ws;
+    let phase = "greeting";
+    let queue = Promise.resolve();
+    function fail(message) {
+      clearTimeout(timer);
+      if (phase === "ready") {
+        ws.close();
+        return;
+      }
+      reject(Object.assign(new Error(message), {noWs:phase === "greeting"}));
+      ws.close();
     }
-    let obj;
-    try { obj = JSON.parse(m); } catch(e){ return; }
-    handle(obj);
-  };
-
-  ws.onclose = () => {
-    if (S.connected || S.everConnected) onDisconnected();
-  };
-
-  const first = await new Promise(res => { S._firstRes = res; setTimeout(() => res(null), 5000); });
-  let proof = null;
-  if (first && first.t === "nonce"){
-    if (!psk) throw new Error("Сервер требует PSK-пароль");
-    S.cipherKey = await deriveKeys(psk, first.nonce);
-    proof = [...new Uint8Array(await crypto.subtle.sign("HMAC", S.cipherKey.sign,
-      new TextEncoder().encode(first.nonce)))].map(b => b.toString(16).padStart(2, "0")).join("");
-  }
-
-  await rawSend({t:"hello", v:2, user, proof, pw: adminPw || undefined});
-  const resp = await new Promise(res => { S._loginRes = res; setTimeout(() => res(null), 7000); });
-  if (!resp) { ws.close(); throw new Error("Таймаут авторизации"); }
-  if (resp.t === "pw") { ws.close(); throw new Error("Требуется пароль администратора"); }
-  if (resp.t !== "welcome") { ws.close(); throw new Error(resp.msg || "Отклонено"); }
-  return true;
+    const timer = setTimeout(() => fail("Сервер не ответил за 8 секунд"), 8000);
+    ws.onclose = () => {
+      if (ws !== S.ws) return;
+      if (phase === "ready") onDisconnected();
+      else fail("Не удалось подключиться к серверу");
+    };
+    async function receive(data) {
+      if (ws !== S.ws || ws.readyState !== WebSocket.OPEN) return;
+      const plainError = phase === "login" && data.startsWith("{") && JSON.parse(data).t === "error";
+      const msg = S.cipherKey && !plainError ? await fernetDecrypt(data) : JSON.parse(data);
+      if (ws !== S.ws) return;
+      if (phase === "greeting") {
+        phase = "login";
+        let proof;
+        if (msg.t === "nonce") {
+          if (!psk) { $("advanced").open = true; return fail("Введите пароль сервера (PSK)"); }
+          if (!crypto.subtle) return fail("Для PSK откройте Kiffy через HTTPS или в приложении");
+          const bytes = new TextEncoder();
+          const key = await crypto.subtle.importKey("raw", bytes.encode(psk), {name:"HMAC",hash:"SHA-256"}, false, ["sign"]);
+          const mac = await crypto.subtle.sign("HMAC", key, bytes.encode(msg.nonce));
+          proof = Array.from(new Uint8Array(mac), b => b.toString(16).padStart(2,"0")).join("");
+          S.cipherKey = await deriveKeys(psk, msg.nonce);
+        } else if (msg.t !== "hi") return fail(msg.msg || "Неверное приветствие");
+        else if (psk) return fail("Сервер без PSK. Для входа уберите пароль.");
+        ws.send(JSON.stringify({t:"hello", v:2, user, proof}));
+        return;
+      }
+      if (phase === "login") {
+        if (msg.t === "pw" && adminPw) return rawSend({t:"auth", pw:adminPw});
+        if (msg.t !== "welcome") return fail(msg.msg || "Введите пароль администратора");
+        clearTimeout(timer);
+        phase = "ready";
+        resolve();
+      }
+      handle(msg);
+    }
+    ws.onmessage = event => {
+      queue = queue.then(() => receive(event.data)).catch(err => fail(err.message));
+    };
+  });
 }
 
 /* Native Android Bridge + Web Fetch wrapper (handles zero-CORS and InfinityFree slowAES anti-bot challenge) */
@@ -1138,16 +1289,7 @@ async function connectPoll(base, user, adminPw){
   }
   base = base.replace(/\/+$/, "").replace(/\/api\.php.*$/i, "");
   
-  // Probe endpoint (optional verification)
-  let probe = null;
-  try {
-    const pr = await smartFetch(`${base}/api.php?action=probe`);
-    probe = await pr.json().catch(() => null);
-  } catch(e) {
-    // Probe network or CORS issue - will attempt join anyway
-  }
-
-  const tokKey = "kiffy.tok:" + base;
+  const tokKey = "kiffy.tok:" + base + ":" + user;
   const joinBody = {
     a: "join", v: 2, user: user,
     pw: adminPw || undefined,
@@ -1179,15 +1321,16 @@ async function connectPoll(base, user, adminPw){
   });
 
   HostLog.add(`Подключено через PHP Long-Polling к ${base}`, "ok");
-  pollLoop();
+  pollLoop(S.token);
 }
 
-async function pollLoop(){
-  while (S.transport === "poll" && S.connected){
+async function pollLoop(token){
+  while (token === S.token && S.connected){
     try {
       const url = `${S.apiBase}/api.php?action=poll&token=${encodeURIComponent(S.token)}&since=${S.since}`;
       const r = await smartFetch(url);
       const j = await r.json().catch(() => null);
+      if (token !== S.token) return;
       if (!j || !j.ok){
         if (j && j.err === "expired"){ S.connected = false; onDisconnected(); return; }
         await new Promise(res => setTimeout(res, 2000));
@@ -1226,155 +1369,152 @@ async function rawSend(obj){
     }
     try {
       const body = Object.assign({}, obj, {a: obj.t, token: S.token});
-      await smartFetch(`${S.apiBase}/api.php`, {
+      const response = await smartFetch(`${S.apiBase}/api.php`, {
         method: "POST", headers: {"Content-Type": "application/json"},
         body: JSON.stringify(body)
       });
-    } catch(e){}
-    return;
+      const result = await response.json();
+      if (!result.ok) throw new Error(result.err || "Ошибка сервера");
+      return true;
+    } catch(e) {
+      if (obj.t !== "typing") snack(e.message);
+      return false;
+    }
   }
-  if (!S.ws || S.ws.readyState !== 1) return;
+  if (!S.ws || S.ws.readyState !== 1) return false;
+  const ws = S.ws;
   if (S.cipherKey) obj = await fernetEncrypt(obj);
-  S.ws.send(typeof obj === "string" ? obj : JSON.stringify(obj));
+  if (ws !== S.ws || ws.readyState !== 1) return;
+  ws.send(typeof obj === "string" ? obj : JSON.stringify(obj));
 }
 
 function onDisconnected(){
-  S.connected = false; S.everConnected = true; S.reconnect = true;
+  S.connected = false;
+  inputEl.disabled = $("btnSend").disabled = true;
   setStatus("off");
+  updateChatHeader();
   AudioEngine.vibrate(40);
   if (S.closedByUs) return;
   snack("Связь потеряна. Переподключение…");
   const delay = Math.min(30000, 1000 * Math.pow(2, S.retry++));
-  setTimeout(() => connect(S.server, S.user, S.psk, null).catch(()=>{}), delay);
+  S.reconnectTimer = setTimeout(async () => {
+    try { await connect(S.server, S.user, S.psk, null); }
+    catch (err) {
+      if (S.user === "admin") { openDialog(); $("dlgErr").textContent = err.message; }
+      else onDisconnected();
+    }
+  }, delay);
 }
 
 /* ================= Real Private Messaging Engine ================= */
-function getConversation(id, type = (id === "public" ? "public" : "pm")) {
-  const key = (id || "public").toLowerCase();
+function getConversation(id) {
+  const key = id;
   let conv = S.conversations.get(key);
   if (!conv) {
     conv = {
       id: key,
-      title: id === "public" ? "Общий чат" : id,
-      type: type,
-      partner: id === "public" ? null : id,
+      title: id === "#public" ? "Общий чат" : id,
       unread: 0,
       lastMsg: null,
       messages: []
     };
     S.conversations.set(key, conv);
-    renderChatTabs();
   }
   return conv;
 }
 
 function openChat(chatId) {
-  const norm = (chatId || "public").toLowerCase();
-  const conv = getConversation(norm);
-  S.activeChat = norm;
+  if (!$("searchBox").hidden) toggleSearch(false);
+  if (S.conversations.has(S.activeChat)) getConversation(S.activeChat).draft = inputEl.value;
+  const conv = getConversation(chatId);
+  inputEl.value = conv.draft || "";
+  document.body.dataset.thread = "open";
+  S.activeChat = chatId;
+  renderTyping();
   conv.unread = 0;
 
   updateChatHeader();
   renderChatTabs();
   renderActiveMessages();
 
+  inputEl.placeholder = chatId === "#public" ? "Сообщение в общий чат…" : "Личное сообщение для " + conv.title + "…";
   setView("chat");
-
-  if (inputEl) {
-    inputEl.placeholder = norm === "public"
-      ? "Сообщение в общий чат… (/help — команды)"
-      : `Личное сообщение для ${conv.title}…`;
-    inputEl.focus();
-  }
 }
 
 function closeChat(chatId) {
-  const norm = (chatId || "").toLowerCase();
-  if (norm && norm !== "public") {
-    S.conversations.delete(norm);
-    if (S.activeChat === norm) {
-      openChat("public");
-    } else {
-      renderChatTabs();
-    }
-  }
+  if (!chatId || chatId === "#public") return;
+  S.conversations.delete(chatId);
+  if (S.activeChat === chatId) openChat("#public");
+  else renderChatTabs();
 }
 
 function updateChatHeader() {
-  const isPm = S.activeChat !== "public";
+  const isPm = S.activeChat !== "#public";
   const pmHeader = $("pmHeaderBar");
-  if (!pmHeader) return;
-
-  if (isPm) {
-    const conv = getConversation(S.activeChat);
-    pmHeader.classList.remove("hidden");
-    const avatarWrap = $("pmHeaderAvatar");
-    avatarWrap.innerHTML = "";
-    avatarWrap.appendChild(avatarEl(conv.title, 32));
-    $("pmHeaderName").textContent = conv.title;
-
-    const isOnline = S.users.some(u => u.n.toLowerCase() === conv.title.toLowerCase());
-    const dot = $("pmHeaderDot");
-    const sub = $("pmHeaderSub");
-    if (isOnline) {
-      dot.className = "pm-online-dot";
-      sub.textContent = "В сети • Личные сообщения";
-    } else {
-      dot.className = "pm-online-dot offline";
-      sub.textContent = "Офлайн • Личные сообщения";
-    }
-  } else {
-    pmHeader.classList.add("hidden");
-  }
+  pmHeader.classList.toggle("hidden", !S.connected && !S.conversations.size);
+  $("btnPmBack").hidden = $("btnPmCloseThread").hidden = !isPm;
+  const conv = getConversation(S.activeChat);
+  const online = S.connected && (!isPm || S.users.some(u => u.n === conv.title));
+  $("pmHeaderAvatar").replaceChildren(avatarEl(isPm ? conv.title : "#", 36));
+  $("pmHeaderName").textContent = conv.title;
+  $("pmHeaderDot").classList.toggle("offline", !online);
+  $("pmHeaderSub").textContent = !online ? "Офлайн" : isPm ? "В сети" : S.users.length + " в сети";
 }
+
+function filterMessages() {
+  const term = $("query").value.toLowerCase().trim();
+  let count = 0;
+  for (const row of messagesEl.children) {
+    row.hidden = !!term && !row.textContent.toLowerCase().includes(term);
+    if (!row.hidden) count++;
+  }
+  $("matches").textContent = term ? "Найдено: " + count : "";
+}
+function toggleSearch(show) {
+  $("searchBox").hidden = !show;
+  if (show) return $("query").focus();
+  $("query").value = "";
+  filterMessages();
+  messagesEl.scrollTop = messagesEl.scrollHeight;
+  if (!compact.matches) inputEl.focus();
+}
+$("findMessages").onclick = () => toggleSearch($("searchBox").hidden);
+$("endSearch").onclick = () => toggleSearch(false);
+$("query").oninput = filterMessages;
+document.addEventListener("keydown", event => {
+  if (document.body.dataset.view !== "chat" || !S.connected || document.querySelector(".scrim.show")) return;
+  if (event.ctrlKey && event.code === "KeyF") { event.preventDefault(); toggleSearch(true); }
+  if (event.key === "Escape" && !$("searchBox").hidden) toggleSearch(false);
+});
 
 function renderChatTabs() {
   const bar = $("chatTabsBar");
   if (!bar) return;
 
-  if (!S.connected) {
+  if (!S.connected && !S.conversations.size) {
     bar.classList.add("hidden");
     return;
   }
   bar.classList.remove("hidden");
-  bar.innerHTML = "";
+  bar.replaceChildren(el("h2","listTitle","Чаты"));
 
-  // 1. Public chat tab
-  const pubConv = getConversation("public");
-  const pubTab = el("div", "chat-tab" + (S.activeChat === "public" ? " active" : ""));
-  pubTab.innerHTML = `<span># Общий чат</span>`;
-  if (pubConv.unread > 0) {
-    const unread = el("span", "tab-unread", pubConv.unread > 99 ? "99+" : String(pubConv.unread));
-    pubTab.appendChild(unread);
-  }
-  pubTab.onclick = () => openChat("public");
-  bar.appendChild(pubTab);
-
-  // 2. Open PM conversation tabs
+  getConversation("#public");
   for (const [key, conv] of S.conversations) {
-    if (key === "public") continue;
-    const tab = el("div", "chat-tab" + (S.activeChat === key ? " active" : ""));
-    const isOnline = S.users.some(u => u.n.toLowerCase() === conv.title.toLowerCase());
-
-    tab.innerHTML = `
-      <span class="pm-online-dot ${isOnline ? '' : 'offline'}"></span>
-      <span>${conv.title}</span>
-    `;
-    if (conv.unread > 0) {
-      const unread = el("span", "tab-unread", conv.unread > 99 ? "99+" : String(conv.unread));
-      tab.appendChild(unread);
-    }
-    const closeBtn = el("span", "tab-close", "✕");
-    closeBtn.title = "Закрыть вкладку ЛС";
-    closeBtn.onclick = (e) => {
-      e.stopPropagation();
-      closeChat(key);
-    };
-    tab.appendChild(closeBtn);
-
+    const tab = el("button", "chat-tab" + (key === S.activeChat ? " active" : ""));
+    tab.appendChild(avatarEl(key === "#public" ? "#" : conv.title, 46));
+    const label = el("span", "thread");
+    label.appendChild(el("b", "", conv.title));
+    const preview = conv.draft && key !== S.activeChat ? "Черновик: " + conv.draft :
+      conv.lastMsg?.text || (key === "#public" ? S.users.length + " в сети" : "Личные сообщения");
+    label.appendChild(el("small", "", preview));
+    tab.appendChild(label);
+    if (conv.unread) tab.appendChild(el("span", "tab-unread", conv.unread));
     tab.onclick = () => openChat(key);
     bar.appendChild(tab);
   }
+  const add = el("button", "btn text", "Новый диалог");
+  add.onclick = () => setView("people");
+  bar.appendChild(add);
 }
 
 let _pmNotifTimer = null;
@@ -1410,7 +1550,7 @@ function openUserProfile(name) {
   avWrap.appendChild(avatarEl(name, 56));
   $("upName").textContent = name;
 
-  const userObj = S.users.find(u => u.n.toLowerCase() === name.toLowerCase());
+  const userObj = S.users.find(u => u.n === name);
   const isOnline = !!userObj;
   const isAdmin = userObj && userObj.a;
   $("upStatus").textContent = (isOnline ? "В сети" : "Офлайн") + (isAdmin ? " • Администратор" : " • Участник");
@@ -1426,7 +1566,7 @@ function openUserProfile(name) {
     $("anchorTarget").textContent = name;
     $("anchorChip").classList.remove("hidden");
     rawSend({t: "anchor", to: name});
-    snack(`⚓ Сообщения закреплены за ${name}`);
+    snack(`Сообщения закреплены за ${name}`);
   };
 
   $("btnUpCopy").onclick = () => {
@@ -1444,21 +1584,20 @@ function openUserProfile(name) {
 /* Protocol Handler */
 function handle(m){
   switch (m.t){
-    case "hi": case "nonce":
-      if (S._firstRes){ S._firstRes(m); S._firstRes = null; }
-      break;
     case "welcome":
-      S.connected = true; S.everConnected = true; S.retry = 0; S.admin = !!m.admin;
+      inputEl.disabled = $("btnSend").disabled = false;
+      document.body.dataset.thread = "open";
+      S.connected = true; S.retry = 0; S.admin = !!m.admin;
       setStatus("on");
-      if (S._loginRes){ S._loginRes(m); S._loginRes = null; }
       $("emptyState").classList.add("hidden");
       $("messages").classList.remove("hidden");
       $("composer").classList.remove("hidden");
       setUsers(m.users);
 
       // Load server history into public chat
-      const pubConv = getConversation("public");
+      const pubConv = getConversation("#public");
       pubConv.messages = [];
+      pubConv.lastMsg = null;
       (m.history || []).forEach(h => {
         pubConv.messages.push(h);
         pubConv.lastMsg = h;
@@ -1467,17 +1606,17 @@ function handle(m){
       renderChatTabs();
       updateChatHeader();
 
-      snack(`Вход выполнен: ${m.user}`);
+      inputEl.placeholder = S.activeChat === "#public" ? "Сообщение в общий чат…" : "Личное сообщение для " + S.activeChat;
       AudioEngine.vibrate(20);
       setView("chat");
       break;
 
     case "msg": {
       if (S.transport === "poll" && m.from === S.user) break;
-      const pub = getConversation("public");
+      const pub = getConversation("#public");
       pub.messages.push(m);
       pub.lastMsg = m;
-      if (S.activeChat === "public") {
+      if (S.activeChat === "#public" && !(compact.matches && document.body.dataset.thread === "list")) {
         appendMessageBubble(m);
       } else {
         pub.unread++;
@@ -1491,7 +1630,7 @@ function handle(m){
     }
 
     case "pm": {
-      // Direct message from someone to me
+      if (m.from === S.user || (m.to && m.to !== S.user)) break;
       const partner = m.from;
       const conv = getConversation(partner);
       conv.messages.push(m);
@@ -1499,7 +1638,7 @@ function handle(m){
       AudioEngine.play();
       AudioEngine.vibrate([25, 30]);
 
-      if (S.activeChat === partner.toLowerCase()) {
+      if (S.activeChat === partner && !(compact.matches && document.body.dataset.thread === "list")) {
         appendMessageBubble(m);
       } else {
         conv.unread++;
@@ -1513,11 +1652,10 @@ function handle(m){
       // Outgoing message ack
       const partner = m.to;
       const conv = getConversation(partner);
-      const already = conv.messages.some(x => x.t === "pm_sent" && x.text === m.text && Math.abs((x.ts||0) - (m.ts||0)) < 4);
-      if (!already && m.text) {
+      if (m.text) {
         conv.messages.push(m);
         conv.lastMsg = m;
-        if (S.activeChat === partner.toLowerCase()) {
+        if (S.activeChat === partner && !(compact.matches && document.body.dataset.thread === "list")) {
           appendMessageBubble(m);
         }
       }
@@ -1532,7 +1670,6 @@ function handle(m){
     }
 
     case "error":
-      if (S._loginRes){ S._loginRes(m); S._loginRes = null; }
       appendMessageBubble(m);
       snack("⚠ " + (m.msg || "Ошибка"));
       break;
@@ -1578,9 +1715,13 @@ function avatarEl(name, size = 32){
   a.textContent = (name || "?").slice(0, 2).toUpperCase();
   let h = 0;
   for (const c of (name || "")) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-  const isDark = (document.documentElement.dataset.theme || document.body.dataset.theme) === "dark";
-  a.style.background = `hsl(${h % 360} 35% ${isDark ? 26 : 82}%)`;
-  a.style.color = `hsl(${h % 360} 35% ${isDark ? 88 : 18}%)`;
+  if (name === "#") {
+    a.append($("destPeople").querySelector("svg").cloneNode(true));
+    a.style.background = "linear-gradient(#52c9ff,#0768df)";
+  } else {
+    a.style.background = "linear-gradient(155deg,hsl(" + (h%360) + " 70% 65%),hsl(" + ((h+25)%360) + " 72% 38%))";
+  }
+  a.style.color = "#fff";
   return a;
 }
 
@@ -1591,16 +1732,16 @@ function renderActiveMessages() {
   messagesEl.innerHTML = "";
   const conv = getConversation(S.activeChat);
 
-  if (S.activeChat !== "public") {
-    // Beautiful PM intro banner
+  if (S.activeChat !== "#public" && !conv.messages.length) {
     const card = el("div", "pm-intro-card");
     card.appendChild(avatarEl(conv.title, 52));
     card.appendChild(el("div", "pm-intro-title", `Личный диалог с ${conv.title}`));
-    card.appendChild(el("div", "pm-intro-text", "🔒 Это персональная переписка. Сообщения передаются напрямую и видны только вам и вашему собеседнику."));
+    card.appendChild(el("div", "pm-intro-text", "Напишите первое сообщение."));
     messagesEl.appendChild(card);
   }
 
-  conv.messages.forEach(m => appendMessageBubble(m, false));
+  conv.messages.slice(-400).forEach(m => appendMessageBubble(m, false));
+  if (!$("searchBox").hidden) filterMessages();
   messagesEl.scrollTop = messagesEl.scrollHeight;
 }
 
@@ -1633,10 +1774,6 @@ function appendMessageBubble(m, autoScroll = true) {
     }
     meta.appendChild(nameSpan);
 
-    if (isPm) {
-      const pmBadge = el("span", "pm-badge-chip", "ЛС");
-      meta.appendChild(pmBadge);
-    }
     meta.appendChild(ts);
 
     b.appendChild(meta);
@@ -1644,7 +1781,9 @@ function appendMessageBubble(m, autoScroll = true) {
     d.appendChild(b);
   } else if (m.t === "sys") {
     d.className = "msg sys";
-    const b = el("div", "bubble", m.text + "  ");
+    const status = m.text.replace(/^(\w+) (joined|left) \((\d+) online\)$/, (_, name, action, total) =>
+      name + (action === "joined" ? " в чате" : " вышел из чата") + " · В сети: " + total);
+    const b = el("div", "bubble", status + "  ");
     b.appendChild(ts);
     d.appendChild(b);
   } else if (m.t === "error") {
@@ -1653,21 +1792,21 @@ function appendMessageBubble(m, autoScroll = true) {
     d.appendChild(b);
   } else return;
 
-  const stick = atBottom() || autoScroll;
+  messagesEl.querySelector(".pm-intro-card")?.remove();
+  const stick = autoScroll && (atBottom() || m.from === S.user || m.t === "pm_sent");
   messagesEl.appendChild(d);
   while (messagesEl.children.length > 400) messagesEl.firstChild.remove();
+  if (autoScroll) { renderChatTabs(); if (!$("searchBox").hidden) filterMessages(); }
   if (stick) messagesEl.scrollTop = messagesEl.scrollHeight;
 }
 
-function render(m){
-  appendMessageBubble(m, true);
-}
+
 
 function renderTyping(){
   const now = Date.now();
   for (const [u, exp] of S.typingUsers) if (exp < now) S.typingUsers.delete(u);
   const names = [...S.typingUsers.keys()];
-  $("typingBar").textContent = names.length ? `${names.join(", ")} печатает…` : "";
+  $("typingBar").textContent = S.activeChat === "#public" && names.length ? `${names.join(", ")} печатает…` : "";
 }
 
 function renderUsers(){
@@ -1690,7 +1829,7 @@ function renderUsers(){
 
     const nm = el("div", "pname", u.n);
     if (u.a) {
-      const star = el("span", "badge ok", "★ Admin");
+      const star = el("span", "badge ok", "Админ");
       star.style.fontSize = "9.5px"; star.style.padding = "1px 5px";
       nm.appendChild(star);
     }
@@ -1699,7 +1838,7 @@ function renderUsers(){
     row.appendChild(info);
 
     if (u.n !== S.user && S.connected){
-      const act = el("button", "btn filled", "💬 Написать");
+      const act = el("button", "btn filled", "Написать");
       act.style.padding = "5px 12px"; act.style.fontSize = "12px";
       act.onclick = () => openChat(u.n);
       row.appendChild(act);
@@ -1710,83 +1849,64 @@ function renderUsers(){
   updateChatHeader();
 }
 
-function startPm(name){
-  openChat(name);
-}
+
 
 async function sendCurrent(){
   const text = inputEl.value.trim();
   if (!text || !S.connected) return;
   inputEl.value = "";
+  getConversation(S.activeChat).draft = "";
+  resizeInput();
   sendTyping(false);
 
-  // Slash commands
-  if (text.startsWith("/")){
-    const parts = text.split(/\s+/);
-    const cmd = parts[0].toLowerCase();
-    if (cmd === "/s" || cmd === "/pm"){
-      const to = parts[1];
-      const body = text.slice(parts[0].length + (to ? to.length : 0) + 2).trim();
-      if (to && body){
-        await rawSend({t: "pm", to: to, text: body});
-        const conv = getConversation(to);
-        const msgObj = {t: "pm_sent", from: S.user, to: to, text: body, ts: Math.floor(Date.now()/1000)};
-        conv.messages.push(msgObj);
-        conv.lastMsg = msgObj;
-        openChat(to);
-        return;
-      }
-    } else if (cmd === "/exit"){
-      await rawSend({t: "exit"});
-      S.closedByUs = true; S.connected = false;
-      setStatus("off");
-      const pub = getConversation("public");
-      pub.messages.push({t: "sys", text: "— отключено —", ts: Math.floor(Date.now()/1000)});
-      if (S.activeChat === "public") renderActiveMessages();
-      return;
-    }
+  if (text === "/exit") {
+    S.closedByUs = true;
+    await rawSend({t:"exit"});
+    S.connected = false;
+    setStatus("off");
+    openDialog();
+    return;
   }
-
-  if (S.activeChat !== "public"){
-    // We are inside a dedicated PM conversation!
-    const partner = getConversation(S.activeChat).title;
-    const msgObj = {t: "pm_sent", from: S.user, to: partner, text: text, ts: Math.floor(Date.now()/1000)};
-    const conv = getConversation(partner);
-    conv.messages.push(msgObj);
-    conv.lastMsg = msgObj;
-    appendMessageBubble(msgObj);
-    renderChatTabs();
-    await rawSend({t: "pm", to: partner, text: text});
-  } else {
-    // Public general chat
-    const msgObj = {t: "msg", from: S.user, text: text, ts: Math.floor(Date.now()/1000)};
-    const pub = getConversation("public");
-    pub.messages.push(msgObj);
-    pub.lastMsg = msgObj;
-    appendMessageBubble(msgObj);
-    renderChatTabs();
-    await rawSend({t: "msg", text: text});
+  const direct = text.match(/^\/(?:s|pm)\s+(\w+)\s+([\s\S]+)/i);
+  if (direct) openChat(direct[1]);
+  if (!direct && text.startsWith("/")) return rawSend({t:"msg", text});
+  const partner = direct?.[1] || (S.activeChat === "#public" ? S.anchor : getConversation(S.activeChat).title);
+  const body = direct?.[2] || text;
+  if (partner) {
+    if (await rawSend({t:"pm", to:partner, text:body}) === false) return;
+    if (S.transport === "poll") handle({t:"pm_sent",to:partner,text:body,ts:Date.now()/1000});
+    return;
   }
+  if (await rawSend({t:"msg", text}) === false) return;
+  const message = {t:"msg",from:S.user,text,ts:Date.now()/1000};
+  const pub = getConversation("#public");
+  pub.messages.push(message);
+  pub.lastMsg = message;
+  if (S.activeChat === "#public") appendMessageBubble(message);
 }
 
 let lastTyping = 0;
 function sendTyping(on){
-  if (!S.connected) return;
+  if (!S.connected || S.activeChat !== "#public" || S.anchor) return;
   const now = Date.now();
   if (on && now - lastTyping < 2000) return;
   lastTyping = now;
   rawSend({t:"typing", on});
 }
 
-inputEl.addEventListener("input", () => sendTyping(true));
+function resizeInput(){
+  inputEl.style.height = "auto";
+  inputEl.style.height = inputEl.scrollHeight + "px";
+}
+inputEl.addEventListener("input", () => { resizeInput(); sendTyping(true); });
 inputEl.addEventListener("keydown", e => {
-  if (e.key === "Enter" && !e.shiftKey){
+  if (e.key === "Enter" && !e.shiftKey && !e.isComposing){
     e.preventDefault();
     sendCurrent();
   }
 });
 $("btnSend").onclick = sendCurrent;
-$("btnPmBack").onclick = () => openChat("public");
+$("btnPmBack").onclick = () => openChat("#public");
 $("btnPmCloseThread").onclick = () => closeChat(S.activeChat);
 $("anchorClose").onclick = () => { S.anchor = null; $("anchorChip").classList.add("hidden"); rawSend({t:"unanchor"}); };
 
@@ -1805,40 +1925,78 @@ const HostLog = {
 };
 $("btnClearHostLog").onclick = () => HostLog.clear();
 
-const MobileHost = {
-  running: false,
-  startTime: 0,
-  timer: null,
-  toggle() {
-    this.running = !this.running;
-    if (this.running) {
-      this.startTime = Date.now();
-      $("hostEngineStatus").textContent = "Активен";
-      $("hostEngineStatus").className = "badge ok";
-      $("btnHostToggle").textContent = "Остановить";
-      HostLog.add("Локальный сервер Kiffy запущен", "ok");
-      this.timer = setInterval(() => {
-        const sec = Math.floor((Date.now() - this.startTime) / 1000);
-        $("hostUptime").textContent = `${Math.floor(sec/60)}м ${sec%60}с`;
-      }, 1000);
-    } else {
-      clearInterval(this.timer);
-      $("hostEngineStatus").textContent = "Остановлен";
-      $("hostEngineStatus").className = "badge warn";
-      $("btnHostToggle").textContent = "Запустить сервер";
-      $("hostUptime").textContent = "Не запущен";
-      HostLog.add("Сервер остановлен", "warn");
-    }
+const desktop = location.protocol === "file:" && location.hash === "#desktop";
+let hostTimer = null;
+const hostControls = ["btnHostConnectSelf","btnCopyInvite","btnShareInvite"];
+function hostState(result) {
+  const running = Boolean(result);
+  $("hostEngineStatus").textContent = running ? "Работает" : "Остановлен";
+  $("hostEngineStatus").className = running ? "badge ok" : "badge warn";
+  $("btnHostToggle").textContent = running ? "Остановить сервер" : "Запустить сервер";
+  $("hCfgPort").disabled = $("hCfgAdminPw").disabled = running;
+  hostControls.forEach(id => $(id).disabled = !running);
+  $("hostLocal").textContent = running ? "127.0.0.1:" + result.port : "—";
+  $("hostLanIp").textContent = running ? result.ip + ":" + result.port : "—";
+  $("hostWebLink").textContent = running ? "http://" + $("hostLanIp").textContent + "/app.html" : "—";
+  clearInterval(hostTimer);
+  hostTimer = null;
+  $("hostUptime").textContent = running ? "0 с" : "Не запущен";
+  if (running) {
+    const start = Date.now();
+    hostTimer = setInterval(() => {
+      const sec = Math.floor((Date.now() - start)/1000);
+      $("hostUptime").textContent = Math.floor(sec/60) + " мин " + sec%60 + " с";
+    }, 1000);
   }
+}
+hostState(null);
+if (window.AndroidHost || desktop) {
+  $("viewUpdates").lastElementChild.hidden = true;
+  $("btnCheckUpdate").hidden = $("btnUpdateCache").hidden = true;
+  $("updateStatusText").parentElement.hidden = true;
+}
+if (!desktop) {
+  $("viewHost").querySelectorAll(".card:not(:last-child)").forEach(card => card.hidden = true);
+  const help = el("div", "card");
+  help.append(el("h2", "", "Свой сервер"), el("p", "", "В приложении Kiffy для Windows откройте «Хост», задайте пароль администратора и запустите сервер. Или выполните в папке проекта:"),
+    el("code", "", "python kiffy_server.py"), el("p", "", "Откройте адрес из строки Web app на устройстве в той же сети."));
+  const join = el("button", "btn filled", "Подключиться");
+  join.onclick = () => openDialog();
+  help.append(join);
+  $("viewHost").prepend(help);
+} else {
+  $("hostLink").textContent = "Запустить свой сервер";
+}
+$("btnHostToggle").onclick = async () => {
+  const button = $("btnHostToggle");
+  button.disabled = true;
+  try {
+    if (hostTimer) {
+      if (S.server === "http://" + $("hostLocal").textContent) S.closedByUs = true;
+      await window.pywebview.api.stop();
+      hostState(null);
+      HostLog.add("Сервер остановлен");
+    } else {
+      const result = await window.pywebview.api.start(Number($("hCfgPort").value), $("hCfgAdminPw").value);
+      if (result.error) throw new Error(result.error);
+      hostState(result);
+      HostLog.add("Сервер запущен", "ok");
+    }
+  } catch (error) {
+    snack(error.message);
+    HostLog.add(error.message,"warn");
+  } finally { button.disabled = false; }
 };
-$("btnHostToggle").onclick = () => MobileHost.toggle();
-
 $("btnHostConnectSelf").onclick = () => {
-  $("fServer").value = "127.0.0.1:8888";
-  $("fUser").value = "admin";
-  $("fAdmin").value = $("hCfgAdminPw").value;
   openDialog();
+  $("fServer").value = $("hostLocal").textContent;
+  $("fUser").value = "admin";
+  $("fAdminWrap").hidden = false;
+  $("fAdmin").value = $("hCfgAdminPw").value;
+  $("selTransport").value = "ws";
+  $("dlgConnect").focus();
 };
+$("hostWebLink").onclick = () => $("btnCopyInvite").click();
 
 $("btnCopyInvite").onclick = () => {
   navigator.clipboard.writeText($("hostWebLink").textContent).then(() => snack("Ссылка скопирована"));
@@ -1851,33 +2009,42 @@ $("btnShareInvite").onclick = () => {
   }
 };
 
-$("btnSideGlobal").onclick = () => {
-  const msg = prompt("📢 Объявление (Admin):");
-  if (msg) rawSend({t:"msg", text:"/global " + msg});
-};
-
 /* Connect Dialog */
 function openDialog(){
-  $("fServer").value = localStorage.getItem("kiffy.server") || "https://myserver.infy.click";
+  const local = location.protocol === "file:";
+  const defaultServer = local ? (desktop ? "127.0.0.1:8888" : "") : new URL(".", location.href).href.replace(/\/$/,"");
+  $("fServer").value = (local && localStorage.getItem("kiffy.server")) || defaultServer;
   $("fUser").value = localStorage.getItem("kiffy.user") || "";
-  $("dlgErr").textContent = "";
+  $("fAdminWrap").hidden = $("fUser").value !== "admin";
+  $("fAdmin").value = $("fPsk").value = $("dlgErr").textContent = "";
+  $("advanced").open = false;
   $("dlgScrim").classList.add("show");
-  ($("fUser").value ? $("fPsk") : $("fUser")).focus();
+  document.querySelector(".app").inert = true;
+  if (!compact.matches) $("fUser").focus({preventScroll:true});
 }
-function closeDialog(){ $("dlgScrim").classList.remove("show"); }
-
-$("btnConnPill").onclick = openDialog;
-$("btnConnectHeader").onclick = openDialog;
-$("btnConnectEmpty").onclick = openDialog;
-$("btnHostTabEmpty").onclick = () => setView("host");
+function closeDialog(){
+  $("dlgScrim").classList.remove("show");
+  document.querySelector(".app").inert = false;
+  if (S.connected && !compact.matches) inputEl.focus();
+}
+$("fUser").oninput = () => $("fAdminWrap").hidden = $("fUser").value !== "admin";
+$("fServer").oninput = () => { $("fAdmin").value = $("fPsk").value = ""; };
+$("btnConnPill").onclick = $("btnConnectEmpty").onclick = openDialog;
+$("btnConnectHeader").onclick = () => S.connected ? setView("people") : openDialog();
+$("hostLink").onclick = $("btnHostTabEmpty").onclick = () => { closeDialog(); setView("host"); };
 $("dlgCancel").onclick = closeDialog;
-$("dlgScrim").onclick = e => { if (e.target === $("dlgScrim")) closeDialog(); };
-
-$("dlgConnect").onclick = async () => {
+document.addEventListener("keydown", event => {
+  if (event.key === "Escape" && !$("dlgConnect").disabled) {
+    $("userProfileScrim").classList.remove("show");
+    closeDialog();
+  }
+});
+$("login").onsubmit = async event => {
+  event.preventDefault();
   const server = $("fServer").value.trim();
   const user = $("fUser").value.trim();
   const psk = $("fPsk").value || null;
-  const adminPw = $("fAdmin").value || null;
+  const adminPw = user === "admin" ? $("fAdmin").value : null;
   const err = $("dlgErr");
 
   if (!server) { err.textContent = "Введите адрес сервера"; return; }
@@ -1885,19 +2052,20 @@ $("dlgConnect").onclick = async () => {
     err.textContent = "Имя: 3–20 символов (a-z, 0-9, _)"; return;
   }
 
-  $("dlgConnect").disabled = true;
+  $("hostLink").disabled = $("dlgCancel").disabled = $("dlgConnect").disabled = true;
   err.textContent = "Подключение…";
 
   try {
     await connect(server, user, psk, adminPw);
     localStorage.setItem("kiffy.server", server);
     localStorage.setItem("kiffy.user", user);
+    $("fAdmin").value = $("fPsk").value = "";
     closeDialog();
   } catch(e) {
     err.textContent = (e && e.message) || "Ошибка соединения";
     setStatus("off");
   } finally {
-    $("dlgConnect").disabled = false;
+    $("hostLink").disabled = $("dlgCancel").disabled = $("dlgConnect").disabled = false;
   }
 };
 
@@ -1922,7 +2090,7 @@ function setTheme(mode) {
   if ($("selThemeMode")) $("selThemeMode").value = mode;
   const metaTheme = $("metaThemeColor");
   if (metaTheme) {
-    metaTheme.content = cur === "dark" ? "#121614" : "#F6F8F5";
+    metaTheme.content = cur === "dark" ? "#101116" : "#f5f5f7";
   }
 }
 $("selThemeMode").onchange = e => setTheme(e.target.value);
@@ -1942,15 +2110,9 @@ $("btnCheckUpdate").onclick = async () => {
   $("updateStatusText").textContent = "Проверка…";
   try {
     const res = await fetch("version.json?_t=" + Date.now()).then(r => r.json()).catch(() => null);
-    if (res && res.version) {
-      $("updateStatusText").textContent = `Актуальная версия (${res.version})`;
-      snack(`✓ Kiffy обновлён: ${res.version}`);
-    } else {
-      $("updateStatusText").textContent = "Актуальная версия";
-      snack("Обновлений не требуется");
-    }
-  } catch(e) {
-    $("updateStatusText").textContent = "Связь с сервером обновлений активна";
+    $("updateStatusText").textContent = res?.version ? "На сервере: " + res.version : "Нет данных о версии";
+  } catch {
+    $("updateStatusText").textContent = "Не удалось проверить версию";
   }
 };
 
@@ -1973,18 +2135,35 @@ setInterval(() => {
 
 // Boot
 (function(){
-  setPalette(localStorage.getItem("kiffy.palette") || "sage");
-  setTheme(localStorage.getItem("kiffy.theme_mode") || "dark");
+  setPalette(localStorage.getItem("kiffy.palette") || "blue");
+  setTheme(localStorage.getItem("kiffy.theme_mode") || "auto");
   if (localStorage.getItem("kiffy.amoled") === "true") {
     document.documentElement.dataset.amoled = "true";
     document.body.dataset.amoled = "true";
     $("swAmoled").checked = true;
   }
-  if ("serviceWorker" in navigator) {
+  if (location.protocol !== "file:" && "serviceWorker" in navigator) {
     navigator.serviceWorker.register("sw.js").catch(()=>{});
   }
-  setView("chat");
-  openDialog();
+  for (const id of ["swSound","swVibrate"]) {
+    $(id).checked = localStorage.getItem(id) !== "false";
+    $(id).onchange = () => localStorage.setItem(id, $(id).checked);
+  }
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+    if (localStorage.getItem("kiffy.theme_mode") === "auto") setTheme("auto");
+  });
+  if (window.visualViewport && !desktop) {
+    const fitKeyboard = () => {
+      const viewport = window.visualViewport;
+      if (viewport.scale !== 1) return;
+      document.querySelector(".app").style.height = viewport.height + "px";
+      if (document.activeElement === inputEl) messagesEl.scrollTop = messagesEl.scrollHeight;
+    };
+    window.visualViewport.addEventListener("resize", fitKeyboard);
+    fitKeyboard();
+  }
+  if (new URLSearchParams(location.search).get("view") === "host") setView("host");
+  else { setView("chat"); openDialog(); }
 })();
 </script>
 </body>

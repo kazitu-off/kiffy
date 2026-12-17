@@ -1,113 +1,56 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#006D3B">
-<title>Kiffy — Мобильная версия для Android</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23006D3B' d='M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z'/%3E%3C/svg%3E">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f5f5f7">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-512.png">
+<link rel="manifest" href="manifest.json">
+<title>Kiffy — На телефоне</title>
 <style>
-:root {
-  --primary: #006D3B; --on-primary: #FFFFFF;
-  --primary-container: #97F7B3; --on-primary-container: #00210C;
-  --secondary-container: #D1E8D6; --on-secondary-container: #0C1F14;
-  --surface: #10140F; --on-surface: #DFE4DB; --on-surface-variant: #C1C9BF;
-  --surface-c-low: #191D18; --surface-c: #1D211C; --surface-c-high: #272B26;
-  --outline: #8B938A; --shadow: rgba(0,0,0,.6);
-}
-* { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-body {
-  font-family: Roboto, "Segoe UI", -apple-system, sans-serif;
-  background: var(--surface); color: var(--on-surface);
-  line-height: 1.5; padding: 20px 16px 40px; min-height: 100vh;
-}
-.container { max-width: 680px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
-header { text-align: center; margin: 24px 0 12px; }
-h1 { font-size: 32px; font-weight: 700; color: #7ADB96; display: flex; align-items: center; justify-content: center; gap: 10px; }
-.sub { color: var(--on-surface-variant); font-size: 15px; margin-top: 6px; }
-
-.card {
-  background: var(--surface-c-low); border-radius: 24px; padding: 22px;
-  display: flex; flex-direction: column; gap: 12px; border: 1px solid var(--surface-c-high);
-}
-.card-title { font-size: 17px; font-weight: 600; display: flex; align-items: center; gap: 10px; color: #7ADB96; }
-.card p { font-size: 14px; color: var(--on-surface-variant); }
-
-.btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  padding: 13px 22px; border-radius: 100px; font-weight: 600; font-size: 15px;
-  text-decoration: none; cursor: pointer; border: none; transition: transform .15s, filter .15s;
-}
-.btn.filled { background: #7ADB96; color: #003916; }
-.btn.filled:hover { filter: brightness(1.08); transform: scale(1.01); }
-.btn.tonal { background: var(--secondary-container); color: var(--on-secondary-container); }
-.btn.outlined { border: 1.5px solid var(--outline); color: var(--on-surface); }
-
-.features-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0; }
-@media (max-width: 500px) { .features-grid { grid-template-columns: 1fr; } }
-.feat {
-  background: var(--surface-c); padding: 12px 14px; border-radius: 16px;
-  display: flex; align-items: center; gap: 10px; font-size: 13.5px;
-}
-.feat .icon { font-size: 20px; }
-
-.code-box {
-  background: #000; color: #7ADB96; font-family: monospace; font-size: 12.5px;
-  padding: 12px 16px; border-radius: 14px; overflow-x: auto;
-}
-.badge { font-size: 11px; font-weight: 700; background: var(--primary-container); color: var(--on-primary-container); border-radius: 8px; padding: 2px 8px; }
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7fb;color:#18191e;font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI Variable","Segoe UI",sans-serif;--accent:#0768df;--line:#11142b15;--card:#ffffffdb;--muted:#555965}
+body::before{content:"";position:absolute;inset:0 0 auto;height:640px;z-index:-1;background:radial-gradient(ellipse at 12% 1%,#a9d8ff,transparent 58%),radial-gradient(ellipse at 90% 5%,#d1c7ff,transparent 55%),linear-gradient(white,transparent)}
+a{color:inherit;text-decoration:none}
+a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+nav,main{max-width:980px;margin:auto;padding:0 28px}
+nav{display:flex;align-items:center;gap:26px;height:76px;font-size:15px;font-weight:500}
+nav a:hover{color:var(--accent)}
+nav a:first-child{margin-right:auto;display:flex;align-items:center;gap:9px;font-size:22px;font-weight:700;letter-spacing:-.04em}
+header{text-align:center;padding:clamp(34px,6vh,78px) 0 52px}
+header img{width:108px;filter:drop-shadow(0 13px 20px #2654bf35)}
+h1{font-size:clamp(48px,6vw,76px);letter-spacing:-.04em;line-height:1.04;margin:16px 0}
+p{margin:0 auto 28px;font-size:clamp(18px,2.1vw,23px);text-wrap:balance;color:var(--muted);max-width:640px;letter-spacing:-.015em}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--accent);color:white;min-height:50px;padding:12px 24px;font-weight:600;border-radius:26px}
+.cta:hover{filter:brightness(.93)}
+.line{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px;padding:6px 26px;background:var(--card);border-radius:26px;margin:0 auto 48px;box-shadow:0 12px 38px #1a326409}
+.row{display:flex;gap:15px;align-items:center;padding:20px 2px;border-top:1px solid var(--line);font-size:17px;font-weight:600}
+.row:nth-child(-n+2){border:0}
+.row>.line:first-child{color:var(--accent);width:26px;height:26px}
+.row>.line:last-child{margin-left:auto;color:var(--muted);width:18px}
+small{font-size:14px;display:block;font-weight:400;color:var(--muted);margin-top:3px}
+.row:hover{color:var(--accent)}
+@media(max-width:730px){nav,main{padding:0 17px}nav{gap:16px;height:64px;font-size:14px}header{padding:30px 0 36px}header img{width:84px}section{display:block;padding:4px 18px}.row:nth-child(2){border-top:1px solid var(--line)}.row{padding:16px 0}h1{font-size:44px}}
+@media(prefers-color-scheme:dark){body{background:#101116;color:#fcfcfe;--card:#1c1d24;--line:#ffffff1a;--muted:#babdcb;--accent:#65aeff}body::before{filter:brightness(.24) saturate(1.6)}.cta{background:#0768df}}
 </style>
 </head>
 <body>
-
-<div class="container">
-  <header>
-    <h1>⚡ Kiffy Mobile</h1>
-    <div class="sub">Material You (MD3) • Полная поддержка хоста • Вес &lt; 1 МБ</div>
-  </header>
-
-  <div class="card" style="text-align:center;align-items:center">
-    <div class="card-title">🚀 Запустить мобильную версию</div>
-    <p>Откройте нативное адаптивное приложение прямо в мобильном браузере или установите его на экран «Домой» (PWA):</p>
-    <a href="app.html" class="btn filled" style="width:100%;max-width:320px;margin-top:6px">
-      Открыть Kiffy App
-    </a>
-  </div>
-
-  <div class="card">
-    <div class="card-title">✨ Возможности мобильной версии</div>
-    <div class="features-grid">
-      <div class="feat"><span class="icon">⚡</span><div><b>Полный Хост</b><br><span style="font-size:12px;opacity:.7">Запуск сервера на телефоне</span></div></div>
-      <div class="feat"><span class="icon">🌐</span><div><b>Веб + Обычный</b><br><span style="font-size:12px;opacity:.7">WebSocket, TCP, PHP polling</span></div></div>
-      <div class="feat"><span class="icon">🎨</span><div><b>Material You</b><br><span style="font-size:12px;opacity:.7">7 Monet палитр + AMOLED</span></div></div>
-      <div class="feat"><span class="icon">💬</span><div><b>Сообщения</b><br><span style="font-size:12px;opacity:.7">Личные (PM), Anchor, Global</span></div></div>
-      <div class="feat"><span class="icon">🔊</span><div><b>Звук и вибро</b><br><span style="font-size:12px;opacity:.7">Material Sound синтез</span></div></div>
-      <div class="feat"><span class="icon">🪶</span><div><b>Вес &lt; 1 МБ</b><br><span style="font-size:12px;opacity:.7">В 50 раз меньше лимита</span></div></div>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">📦 Скачать готовый мобильный пакет</div>
-    <p>Автономный архив для Android включает мобильный клиент, скрипт хоста и исходники Android Studio:</p>
-    <div style="display:flex;gap:10px;flex-wrap:wrap">
-      <a href="kiffy-mobile.zip" class="btn tonal" download style="flex:1">
-        ⬇ Скачать kiffy-mobile.zip (65 КБ)
-      </a>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">📱 Как запустить Хост на телефоне</div>
-    <p><b>Вариант 1 (Быстрый):</b> В приложении перейдите на вкладку <b>«Хост»</b> и нажмите «Запустить сервер». Скопируйте ссылку и отправьте друзьям в одной Wi-Fi сети или при раздаче мобильной точки доступа.</p>
-    <p><b>Вариант 2 (Через Termux / Pydroid 3):</b></p>
-    <div class="code-box">python3 mobile_host.py</div>
-    <p style="font-size:12.5px;color:var(--on-surface-variant)">Сервер сразу покажет локальный IP и раздаст веб-чат, WebSocket и TCP-порт 8888 без единой внешней зависимости!</p>
-  </div>
-
-  <div style="text-align:center;font-size:13px;color:var(--on-surface-variant);margin-top:12px">
-    <a href="index.html" style="color:#7ADB96;text-decoration:none">← На главную Kiffy</a> | <a href="app.html" style="color:#7ADB96;text-decoration:none">Перейти в чат →</a>
-  </div>
-</div>
-
+<nav><a href="index.html"><img src="icon-192.png" width="32" height="32" alt="">Kiffy</a><a href="index.html">Загрузки</a><a href="https://github.com/kazitu-off/kiffy">GitHub</a></nav>
+<main>
+<header>
+<img src="icon-192.png" alt="">
+<h1>Kiffy на телефоне</h1>
+<p>Установите приложение для Android или добавьте веб-чат на экран «Домой».</p>
+<a class="cta" href="app.html"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 10.8c0 4.7-4.1 8.3-9.2 8.3-1.3 0-2.6-.2-3.7-.7L3 20.7l1.4-4.9A7.6 7.6 0 0 1 2.5 11c0-4.6 4.1-8.3 9.2-8.3s9.1 3.6 9.1 8.1ZM7.6 11h.1m3.9 0h.1m3.9 0h.1"/></svg>Открыть веб-чат</a>
+</header>
+<section aria-label="Загрузки и инструкции">
+<a class="row" href="kiffy.apk" download><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 2h8q2.5 0 2.5 2.5v15q0 2.5-2.5 2.5H8q-2.5 0-2.5-2.5v-15Q5.5 2 8 2Zm2.5 17h3"/></svg><span>Android<small>Скачать приложение APK</small></span><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2q0 3 3 3h10q3 0 3-3v-2"/></svg></a>
+<a class="row" href="app.html"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.8 10.8c0 4.7-4.1 8.3-9.2 8.3-1.3 0-2.6-.2-3.7-.7L3 20.7l1.4-4.9A7.6 7.6 0 0 1 2.5 11c0-4.6 4.1-8.3 9.2-8.3s9.1 3.6 9.1 8.1ZM7.6 11h.1m3.9 0h.1m3.9 0h.1"/></svg><span>iPhone и iPad<small>Откройте веб-чат в Safari, нажмите «Поделиться» и выберите «На экран Домой».</small></span><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+<a class="row" href="kiffy-mobile.zip" download><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2q0 3 3 3h10q3 0 3-3v-2"/></svg><span>Комплект для Android<small>APK, веб-клиент и сервер Python</small></span><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v2q0 3 3 3h10q3 0 3-3v-2"/></svg></a>
+<a class="row" href="app.html"><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h14q2 0 2 2v3q0 2-2 2H5q-2 0-2-2V6q0-2 2-2Zm0 9h14q2 0 2 2v3q0 2-2 2H5q-2 0-2-2v-3q0-2 2-2Zm2-5.5h1m-1 9h1"/></svg><span>Подключение<small>Введите адрес сервера и выберите имя. Адрес можно получить у владельца чата.</small></span><svg class="line" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>
+</section>
+</main>
 </body>
 </html>
